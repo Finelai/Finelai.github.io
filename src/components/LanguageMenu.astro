@@ -1,0 +1,106 @@
+---
+import type { Locale } from '../i18n/types.ts'
+import Icon from './Icon.astro'
+
+interface Props { locale: Locale }
+const { locale } = Astro.props
+const label = locale === 'ru' ? 'Выбрать язык' : 'Choose language'
+const languages = [
+  { locale: 'en', label: 'English', href: '/' },
+  { locale: 'ru', label: 'Русский', href: '/ru/' },
+] as const
+---
+
+<div class="language">
+  <span class="separator" aria-hidden="true"></span>
+  <Icon name="u-web" size={19} />
+  <button class="btn btn-ghost language-button" type="button" popovertarget="language-menu" aria-label={label}>
+    {locale.toUpperCase()}
+    <Icon name="u-chevron-down" size={15} class="chevron" />
+  </button>
+</div>
+<nav id="language-menu" class="language-menu" popover aria-label={label}>
+  {languages.map((item) => (
+    <a href={item.href} lang={item.locale} hreflang={item.locale} aria-current={item.locale === locale ? 'page' : undefined}>
+      {item.label}
+      {item.locale === locale && <Icon name="u-check" size={14} />}
+    </a>
+  ))}
+</nav>
+
+<style>
+  .language {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--fg2);
+    anchor-name: --language-menu;
+  }
+
+  .separator {
+    height: 24px;
+    width: 1px;
+    margin-inline: 4px;
+    background: var(--line2);
+  }
+
+  .language-button {
+    gap: 4px;
+    padding-inline: 10px;
+  }
+
+  .language-button::after {
+    content: none;
+  }
+
+  .language-button :global(.chevron) {
+    opacity: 0.6;
+    transition: rotate 0.18s var(--ease);
+  }
+
+  .language:has(+ .language-menu:popover-open) :global(.chevron) {
+    rotate: 180deg;
+  }
+
+  .language-menu {
+    position-anchor: --language-menu;
+    position-area: bottom span-left;
+    position-try-fallbacks: flip-block, flip-inline;
+    inset: auto;
+    margin: 8px 0;
+    min-width: 150px;
+    padding: 6px;
+    border: 1px solid var(--line2);
+    background: var(--s3);
+    color: var(--fg);
+  }
+
+  .language-menu a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 11px 12px;
+    color: var(--fg);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .language-menu a:hover,
+  .language-menu a:focus-visible {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  @media (max-width: 600px) {
+    .separator { display: none; }
+  }
+
+  @media (max-width: 560px) {
+    .language { gap: 4px; }
+    .language-button { padding-inline: 7px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .language-button :global(.chevron) { transition: none; }
+  }
+</style>

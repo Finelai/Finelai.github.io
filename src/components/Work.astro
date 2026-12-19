@@ -1,9 +1,15 @@
 ---
+import type { Locale } from '../i18n/types.ts'
+import { work } from '../i18n/work.ts'
 import GalioMock from './mocks/Galio.astro'
 import SeetoMock from './mocks/Seeto.astro'
 import TadsMock from './mocks/Tads.astro'
 import Project from './Project.astro'
 import Stage from './Stage.astro'
+
+interface Props { locale: Locale }
+const { locale } = Astro.props
+const text = work[locale]
 
 /*
   The rows alternate sides: Galio and TADS place the ASCII object in a column
@@ -16,10 +22,10 @@ import Stage from './Stage.astro'
 <section id="work">
   <div class="wrap intro">
     <h2 class="h-section" data-path="~/work" data-reveal>
-      Selected work
+      {text.heading}
     </h2>
     <p class="lede">
-      Projects where I made the most significant contributions.
+      {text.description}
     </p>
   </div>
 
@@ -27,13 +33,9 @@ import Stage from './Stage.astro'
     accent="#239d6a"
     object="tolkly"
     title="Galio"
-    meta={['adtech SaaS', 'Electron Desktop']}
-    blurb="A desktop app for social outreach automation, built for small business owners and independent entrepreneurs."
-    bullets={[
-      'Finds discussions on social networks and messaging platforms, assesses their relevance, and uses AI to draft replies.',
-      'The desktop app lets users work with personal accounts securely.',
-      'A server-side RAG system helps craft replies with more persuasive, sales-oriented wording.',
-    ]}
+    meta={[text.galio.category, 'Electron Desktop']}
+    blurb={text.galio.blurb}
+    bullets={text.galio.bullets}
     stack={[
       { label: 'Electron' },
       { label: 'React 19' },
@@ -46,7 +48,7 @@ import Stage from './Stage.astro'
     ]}
     links={[
       {
-        label: 'Download latest release (soon)',
+        label: text.galio.download,
         icon: 'u-download',
       },
     ]}
@@ -60,16 +62,11 @@ import Stage from './Stage.astro'
     accent="#818cf8"
     object="bell"
     title="Seeto"
-    meta={['foodtech startup', 'aws, kubernetes']}
-    blurb="Platform connects guests and venues through mobile and web apps. It also provides a business dashboard and an admin panel for moderation."
-    bullets={[
-      'Guests can discover venues, browse menus, make reservations and place orders; venues manage their information and use iiko and r_keeper integrations.',
-      'Built on a microservices architecture: Go services communicate via gRPC and Kafka, the web applications use React and Next.js, and the mobile app uses Flutter. PostgreSQL is the primary database.',
-      'Ory Kratos handles user identity, and JWTs authenticate API requests. In the business dashboard, owners assign roles and configure employee access to sections and data for specific businesses or venues. Permissions are checked in both the interface and the API.',
-      'Venues can connect payment providers and accept online payments for orders and reservation deposits. A financial service processes payment notifications, keeps a transaction history, and supports refunds, payouts, and employee tips.',
-    ]}
+    meta={[text.seeto.category, 'aws, kubernetes']}
+    blurb={text.seeto.blurb}
+    bullets={text.seeto.bullets}
     metrics={[
-      { value: '17 services + 2 BFFs', note: 'Total Go microservices:' },
+      { value: text.seeto.metricValue, note: text.seeto.metricNote },
     ]}
     stack={[
       { label: 'React 19' },
@@ -88,7 +85,7 @@ import Stage from './Stage.astro'
       { label: 'Ory Kratos' },
     ]}
     links={[
-      { label: 'Website', href: 'https://see-to.ru', icon: 'u-external' },
+      { label: text.website, href: 'https://see-to.ru', icon: 'u-external' },
     ]}
     reverse
   >
@@ -101,16 +98,12 @@ import Stage from './Stage.astro'
     accent="#09b658"
     object="tads"
     title="TADS"
-    meta={['adtech startup', 'Cloudflare, Digital Ocean, Supabase']}
-    blurb="Platform connecting advertisers with Telegram Mini App publishers. Advertisers manage campaigns and track performance, while publishers monetize their apps with embedded ads."
-    bullets={[
-      'Advertisers target audiences by country, language and segment, set CPC or CPM bids, and track views, clicks and spending.',
-      'Publishers manage ad placements and compare revenue by widget. The team monitors platform performance and moderates ads through a Telegram bot.',
-      'A TypeScript SDK serves banner, fullscreen and video ads; Supabase Auth and PostgreSQL row-level security control access to platform data.',
-    ]}
+    meta={[text.tads.category, 'Cloudflare, Digital Ocean, Supabase']}
+    blurb={text.tads.blurb}
+    bullets={text.tads.bullets}
     metrics={[
-      { value: '3', note: 'Ad formats' },
-      { value: '500K', note: 'Average daily impressions' },
+      { value: '3', note: text.tads.formats },
+      { value: '500K', note: text.tads.impressions },
     ]}
     stack={[
       { label: 'TypeScript' },
@@ -124,7 +117,7 @@ import Stage from './Stage.astro'
       { label: 'Express' },
       { label: 'Telegram Web Apps' },
     ]}
-    links={[{ label: 'Website', href: 'https://tads.me', icon: 'u-external' }]}
+    links={[{ label: text.website, href: 'https://tads.me', icon: 'u-external' }]}
   >
     <Stage bare h={420}>
       <TadsMock />
