@@ -51,16 +51,28 @@ function asciiPreload(): AstroIntegration {
           /^ascii\..+\.js$/.test(f),
         )
         if (!chunk) return
-        for (const f of await readdir(dir)) {
-          if (!f.endsWith('.html')) continue
-          const page = new URL(f, dir)
-          const html = await readFile(page, 'utf8')
-          if (html.includes('__ASCII_CHUNK__'))
-            await writeFile(
-              page,
-              html.replaceAll('__ASCII_CHUNK__', `/_astro/${chunk}`),
+        async function updatePages(directory: URL): Promise<void> {
+          for (const entry of await readdir(directory, {
+            withFileTypes: true,
+          })) {
+            const url = new URL(
+              `${encodeURIComponent(entry.name)}${entry.isDirectory() ? '/' : ''}`,
+              directory,
             )
+            if (entry.isDirectory()) {
+              await updatePages(url)
+            } else if (entry.isFile() && entry.name.endsWith('.html')) {
+              const html = await readFile(url, 'utf8')
+              if (html.includes('__ASCII_CHUNK__')) {
+                await writeFile(
+                  url,
+                  html.replaceAll('__ASCII_CHUNK__', `/_astro/${chunk}`),
+                )
+              }
+            }
+          }
         }
+        await updatePages(dir)
       },
     },
   }

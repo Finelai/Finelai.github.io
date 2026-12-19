@@ -1,5 +1,9 @@
 ---
 import { contacts, site } from '../data/site.ts'
+import { contact } from '../i18n/contact.ts'
+import { hero } from '../i18n/hero.ts'
+import { now } from '../i18n/now.ts'
+import type { Locale } from '../i18n/types.ts'
 import CopyText from './CopyText.astro'
 import CvMenu from './CvMenu.astro'
 import Icon from './Icon.astro'
@@ -10,19 +14,20 @@ import Sep from './Sep.astro'
    in `Now`, near the top, where somebody deciding whether to read on needs it.
    By here the only thing left to say is the address, and the calendar for
    whoever would rather talk than write. */
+interface Props { locale: Locale }
+const { locale } = Astro.props
+const text = contact[locale]
 const social = contacts.filter((c) => c.id !== 'email')
 ---
 
 <section id="contact" data-object="contact">
   <div class="wrap inner">
     <h2 class="h-section" data-path="~/contact" data-reveal style="--dl: 1">
-      Write to me
+      {text.heading}
     </h2>
 
     <p class="lede" data-reveal style="--dl: 2">
-      Senior roles in product engineering, full-stack development, or LLM
-      integration, as well as contract work. The terms are up at{' '}
-      <a href="#now">Looking for the next team</a>.
+      {text.beforeLink}<a href="#now">{now[locale].heading}</a>{text.afterLink}
     </p>
 
     <div class="cta" data-reveal style="--dl: 3">
@@ -31,10 +36,10 @@ const social = contacts.filter((c) => c.id !== 'email')
           <Icon name="b-mail" />
           {site.email}
         </a>
-        <CopyText text={site.email} look="primary" />
+        <CopyText text={site.email} look="primary" locale={locale} />
       </div>
       <!-- <a class="btn btn-ghost btn-lg" href={site.call} target="_blank" rel="noopener">Book a call</a> -->
-      <CvMenu id="contact" large />
+      <CvMenu id="contact" large locale={locale} />
     </div>
 
     <ul class="ids" data-reveal style="--dl: 4">
@@ -50,12 +55,12 @@ const social = contacts.filter((c) => c.id !== 'email')
 
     <p class="fine" data-reveal style="--dl: 5">
       <span>
-        {site.location}, {site.timezone}
+        {hero[locale].location}, {site.timezone}
       </span>
       <Sep />
-      <span>remote worldwide, contractor or through an employer of record. open to relocate</span>
+      <span>{text.work}</span>
       <Sep />
-      <span>English (full professional), Russian (native)</span>
+      <span>{text.languages}</span>
     </p>
   </div>
 </section>

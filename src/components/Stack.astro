@@ -1,10 +1,17 @@
 ---
+import { stack } from '../i18n/stack.ts'
+import type { Locale } from '../i18n/types.ts'
+
+interface Props { locale: Locale }
+const { locale } = Astro.props
+const text = stack[locale]
+
 /** Tools shipped and operated, not read about. Libraries and techniques a
     product's own line already names stay with that product; this is the list
     a reader scans for the names they hire for. */
 const groups = [
   {
-    title: 'Frontend',
+    id: 'frontend',
     items: [
       { label: 'TypeScript' },
       { label: 'React' },
@@ -36,7 +43,7 @@ const groups = [
     ],
   },
   {
-    title: 'Backend & data',
+    id: 'backend',
     items: [
       { label: 'Node.js' },
       { label: 'Express' },
@@ -61,7 +68,7 @@ const groups = [
     ],
   },
   {
-    title: 'Platform & ops',
+    id: 'platform',
     items: [
       { label: 'Docker' },
       { label: 'Cloudflare' },
@@ -77,7 +84,7 @@ const groups = [
     ],
   },
   {
-    title: 'AI engineering',
+    id: 'ai',
     items: [
       { label: 'RAG' },
       { label: 'SDD' },
@@ -91,16 +98,16 @@ const groups = [
       { label: 'LLM Observability' },
     ],
   },
-]
+] as const
 ---
 
 <section id="stack" data-object="stack">
   <div class="wrap">
     <h2 class="h-section" data-path="~/stack" data-reveal>
-      Shipped and operated
+      {text.heading}
     </h2>
     <p class="lede">
-      Tools I have run in production, not ones I have read about.
+      {text.description}
     </p>
 
     <!--
@@ -122,10 +129,7 @@ const groups = [
       {groups.map((g, gi) => (
         <li class:list={['group', { last: gi === groups.length - 1 }]}>
           <h3>
-            {g.title
-              .toLowerCase()
-              .replace(/ & /g, '-and-')
-              .replace(/\s+/g, '-')}
+            {text.groups[g.id]}
             /
           </h3>
           <ul class="items">

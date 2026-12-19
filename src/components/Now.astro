@@ -1,51 +1,31 @@
 ---
-/** Every link in the log leaves the page, so every one opens in a new tab. */
-const out = (html: string): string =>
-  html.replace(/<a href="http/g, '<a target="_blank" rel="noopener" href="http')
+import { now } from '../i18n/now.ts'
+import type { Locale } from '../i18n/types.ts'
 
-/*
-  Newest first, and `now` is a state rather than a date, so it sorts above every
-  year. One line per thing worth knowing — not the CV, which is a click away
-  and is the place for every bullet: a line earns a row here by being something
-  that happened, on a date, that somebody would want the link to.
-*/
+interface Props { locale: Locale }
+const { locale } = Astro.props
+const text = now[locale]
+
 const entries = [
-  {
-    when: 'now',
-    live: true,
-    body: 'Building my own project <a href="#work">Galio</a> since November — AI-powered product that helps people find potential clients on social media. It searches for relevant posts, analyzes them with AI, and suggests replies for the user to review or edit before publishing.',
-  },
-  {
-    when: '2025–2026',
-    body: 'Full-stack AI Developer at <a href="https://see-to.ru/">Seeto</a> — <strong>foodtech startup</strong>: Built the web platform from scratch using React, Next.js and TypeScript, including venue and customer interfaces, a moderation dashboard and a reusable UI kit. Integrated AI agents into development workflows using TDD, SDD, and automated checks. Designed and launched multiple Go-based services from requirements to production.',
-  },
-  {
-    when: '2024–2025',
-    body: 'Frontend Developer with Backend Contributions at <a href="https://tads.me/">TADS</a> — <strong>adtech startup</strong>: Built dashboards and admin interfaces with data-heavy tables, filters, charts and complex forms; delivered a Telegram Mini App. Developed performance-sensitive TypeScript advertising scripts; contributed Node.js/Express backend functionality and SQL queries; wrote e2e tests.',
-  },
-  {
-    when: '2018–2024',
-    body: 'Frontend Developer / Team Lead at <a href="https://propellerads.com/">PropellerAds</a> — <strong>adtech holding</strong>: Developed admin interfaces and a configurable multi-step questionnaire builder with conditional forms. Led a team of five; performed code reviews, wrote unit tests and documentation, monitored Grafana/Sentry; used React, Next.js, TypeScript, Redux and Docker.',
-  },
-]
+  { id: 'galio', when: text.now, live: true, label: 'Galio', href: '#work' },
+  { id: 'seeto', when: '2025–2026', live: false, label: 'Seeto', href: 'https://see-to.ru/' },
+  { id: 'tads', when: '2024–2025', live: false, label: 'TADS', href: 'https://tads.me/' },
+  { id: 'propellerads', when: '2018–2024', live: false, label: 'PropellerAds', href: 'https://propellerads.com/' },
+] as const
 ---
 
 <section id="now" data-object="now">
   <div class="wrap">
     <h2 class="h-section" data-path="~/now" data-reveal>
-      Looking for the next team
+      {text.heading}
     </h2>
 
     <p class="lede" data-reveal style="--dl: 1">
-      Open to senior engineering roles — remote worldwide as a contractor or
-      through an employer of record, or relocate. I work best owning a feature
-      end to end, from the screen someone touches to the services behind it. How
-      fast and how clearly that screen answers is just as important to me. I'm
-      also open to project work and one-off consultations.
+      {text.description}
     </p>
 
     <p class="label mono" data-reveal style="--dl: 3">
-      lately
+      {text.lately}
     </p>
 
     <ul class="log">
@@ -55,7 +35,7 @@ const entries = [
             {e.when}
             {e.live && <span class="dot" aria-hidden="true" />}
           </span>
-          <span class="what" set:html={out(e.body)} />
+          <span class="what">{text.entries[e.id].before}<a href={e.href} target={e.live ? undefined : '_blank'} rel={e.live ? undefined : 'noopener'}>{e.label}</a>{text.entries[e.id].after}{text.entries[e.id].emphasis && <strong>{text.entries[e.id].emphasis}</strong>}{text.entries[e.id].rest}</span>
         </li>
       ))}
     </ul>

@@ -1,4 +1,6 @@
 ---
+import { common } from '../i18n/common.ts'
+import type { Locale } from '../i18n/types.ts'
 import Icon from './Icon.astro'
 
 /*
@@ -20,22 +22,25 @@ import Icon from './Icon.astro'
 */
 interface Props {
   text: string
+  locale?: Locale
   look?: 'primary' | 'line'
 }
 
-const { text, look = 'line' } = Astro.props
+const { text, locale = 'en', look = 'line' } = Astro.props
+const labels = common[locale].copy
 ---
 
 <button
   type="button"
   class:list={['copy', look, look === 'primary' && 'btn btn-primary btn-lg']}
   data-copy={text}
-  aria-label="Copy the address"
+  data-copied={labels.done}
+  aria-label={labels.label}
 >
   <Icon name="u-copy" class="i-copy" size={look === 'line' ? 13 : undefined} />
   <Icon name="u-check" class="i-done" size={look === 'line' ? 13 : undefined} />
-  {look === 'line' && <span class="w-copy">copy</span>}
-  {look === 'line' && <span class="w-done">copied</span>}
+  {look === 'line' && <span class="w-copy">{labels.action}</span>}
+  {look === 'line' && <span class="w-done">{labels.done}</span>}
 </button><span class="said" role="status"></span>
 
 <script>
@@ -48,7 +53,7 @@ const { text, look = 'line' } = Astro.props
       if (text === undefined || !said) return
       navigator.clipboard.writeText(text).then(() => {
         button.classList.add('done')
-        said.textContent = 'Copied'
+        said.textContent = button.dataset.copied ?? ''
         setTimeout(() => {
           button.classList.remove('done')
           said.textContent = ''

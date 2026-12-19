@@ -1,4 +1,11 @@
 ---
+import { architecture } from '../i18n/architecture.ts'
+import type { Locale } from '../i18n/types.ts'
+
+interface Props { locale: Locale }
+const { locale } = Astro.props
+const text = architecture[locale]
+
 /*
   The reference figure. Not any one product's diagram — the shape every product
   here is cut from, so the hero can say "I design the system" and then show what
@@ -24,44 +31,7 @@
   watches it are steps 05 and 06, so the figure does not draw them again.
 */
 
-const steps = [
-  {
-    n: '01',
-    key: 'spec',
-    title: 'Acceptance cases first',
-    body: 'Written down before implementation starts. It is what a reviewer checks the work against, and what an agent is held to.',
-  },
-  {
-    n: '02',
-    key: 'boundaries',
-    title: 'Decide where each responsibility lives',
-    body: 'I map what runs on the client, what belongs on the server, and which service owns the data and checks access to it.',
-  },
-  {
-    n: '03',
-    key: 'contracts',
-    title: 'Define the contract at each boundary',
-    body: 'For HTTP APIs I use OpenAPI. For gRPC I use Protobuf. In both cases I define what callers can send, what comes back, and which changes would break existing clients.',
-  },
-  {
-    n: '04',
-    key: 'data flow',
-    title: 'Trace the write and the failure path',
-    body: 'I follow a write from the request to the database, mark when the caller gets a response, and check what happens if the request or a background job runs twice.',
-  },
-  {
-    n: '05',
-    key: 'verification',
-    title: 'Test what can break',
-    body: 'Contract tests catch incompatible API changes. Integration tests check that a retry has the intended effect. End-to-end tests cover the user scenarios from the spec.',
-  },
-  {
-    n: '06',
-    key: 'operation',
-    title: 'I hear about it first',
-    body: 'Metrics, traces and structured logs on every service, and enough signal to know something is wrong before a user reports it.',
-  },
-]
+
 ---
 
 <section class="arch" id="architecture" data-object="arch">
@@ -69,20 +39,18 @@ const steps = [
     <div data-reveal>
       <div class="head">
         <h2 class="h-section" data-path="~/architecture">
-          How I draw a system before any of it exists
+          {text.heading}
         </h2>
         <p class="lede">
-          Every product below is a subset of this, sized to the problem. Six
-          steps take each one from a plan to a running service, whether it ships
-          to a cluster or to an installer.
+          {text.description}
         </p>
       </div>
 
       <ol class="rows">
-        {steps.map((st, i) => (
+        {text.steps.map((st, i) => (
           <li data-reveal style={`--dl: ${i}`}>
             <p class="key mono">
-              <b>{st.n}</b> {st.key}
+              <b>{String(i + 1).padStart(2, '0')}</b> {st.key}
             </p>
             <p class="txt">
               <strong>{st.title}.</strong> {st.body}
@@ -92,7 +60,7 @@ const steps = [
       </ol>
 
       <p class="cap-html mono">
-        runtime/ <span class="dim">interfaces, processing and data stores</span>
+        runtime/ <span class="dim">{text.caption}</span>
       </p>
 
       <div class="figwrap" data-pan-frame data-offscreen-pause>
@@ -105,7 +73,7 @@ const steps = [
               data-dur="1600"
               data-ease="linear"
               role="img"
-              aria-label="Runtime architecture options. Clients reach REST or GraphQL APIs through the edge. Services use gRPC with Protobuf or HTTP contracts for domain commands and LLM processing. PostgreSQL and Redis support storage and caching. Kafka consumer groups ingest analytics events for ClickHouse or Elasticsearch. Prometheus monitors ingestion."
+              aria-label={text.diagramLabel}
             >
               <g class="b2">
                 <rect
@@ -443,7 +411,7 @@ const steps = [
               stroke-linejoin="round"
             ></path>
           </svg>
-          Drag the figure sideways to follow the path
+          {text.hint}
         </p>
       </div>
     </div>
