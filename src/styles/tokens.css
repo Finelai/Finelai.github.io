@@ -52,10 +52,10 @@
     --sh-mock: 0 30px 60px -30px rgba(0, 0, 0, 0.9);
 
     --display:
-      "Instrument Sans Variable", "Instrument Sans", ui-sans-serif, system-ui,
+      "Manrope Variable", "Manrope", ui-sans-serif, system-ui,
       sans-serif;
     --sans:
-      "Instrument Sans Variable", "Instrument Sans", ui-sans-serif, system-ui,
+      "Manrope Variable", "Manrope", ui-sans-serif, system-ui,
       sans-serif;
     /* For everything a terminal would print: paths, labels, handles, figures,
        the log, the buttons. English sentences stay in --sans. The ASCII layer

@@ -30,8 +30,8 @@ const HEIGHT = 630
 
 const FONTS = [
   {
-    family: 'Instrument Sans Variable',
-    file: 'node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2',
+    family: 'Manrope Variable',
+    file: 'node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2',
     weight: '400 700',
   },
   {
