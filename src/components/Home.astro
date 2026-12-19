@@ -20,7 +20,7 @@ interface Props {
 const { locale } = Astro.props
 ---
 
-<Page locale={locale}>
+<Page locale={locale} alternates={[{ locale: 'en', path: '/' }, { locale: 'ru', path: '/ru/' }]}>
   <StructuredData />
   <IconSprite />
   <a class="skip" href="#main">

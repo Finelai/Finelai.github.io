@@ -14,11 +14,12 @@ interface Props {
   title?: string
   description?: string
   noindex?: boolean
+  alternates?: { locale: Locale; path: string }[]
   /** Keep the ASCII object at every width, not only where the landing has room beside its copy. */
   objectAlways?: boolean
 }
 
-const { locale = 'en', title = site.title, description = site.description, noindex = false, objectAlways = false } = Astro.props
+const { locale = 'en', title = site.title, description = site.description, noindex = false, alternates = [], objectAlways = false } = Astro.props
 
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site)
 const ogImage = new URL('/og.png', Astro.site)
@@ -68,6 +69,9 @@ if ('WebGL2RenderingContext' in window && !matchMedia('(prefers-reduced-motion: 
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alternates.map((alternate) => (
+      <link rel="alternate" hreflang={alternate.locale} href={new URL(alternate.path, Astro.site)} />
+    ))}
     {(noindex || preview) && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.domain} />
