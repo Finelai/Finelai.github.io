@@ -3,12 +3,14 @@ import dmMono from '@fontsource/dm-mono/files/dm-mono-latin-400-normal.woff2?url
 import sans from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url'
 import mono from '@fontsource-variable/martian-mono/files/martian-mono-latin-wght-normal.woff2?url'
 import { site } from '../data/site.ts'
+import type { Locale } from '../i18n/types.ts'
 import '../styles/tokens.css'
 import '../styles/fonts.css'
 import '../styles/global.css'
 import '../styles/ascii.css'
 
 interface Props {
+  locale?: Locale
   title?: string
   description?: string
   noindex?: boolean
@@ -16,7 +18,7 @@ interface Props {
   objectAlways?: boolean
 }
 
-const { title = site.title, description = site.description, noindex = false, objectAlways = false } = Astro.props
+const { locale = 'en', title = site.title, description = site.description, noindex = false, objectAlways = false } = Astro.props
 
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site)
 const ogImage = new URL('/og.png', Astro.site)
@@ -59,7 +61,7 @@ if ('WebGL2RenderingContext' in window && !matchMedia('(prefers-reduced-motion: 
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

@@ -1,8 +1,13 @@
 ---
 import { contacts, nav, site } from '../data/site.ts'
+import { navigation } from '../i18n/nav.ts'
+import type { Locale } from '../i18n/types.ts'
 import CvMenu from './CvMenu.astro'
 import Icon from './Icon.astro'
 
+interface Props { locale: Locale }
+const { locale } = Astro.props
+const text = navigation[locale]
 const social = contacts.filter((c) => c.id !== 'email')
 const email = contacts.find((c) => c.id === 'email')
 ---
@@ -11,8 +16,8 @@ const email = contacts.find((c) => c.id === 'email')
   <div class="wrap row">
     <a class="mark" href="#top">{site.name}</a>
 
-    <nav class="tabs" aria-label="Sections">
-      {nav.map((item) => <a href={item.href} data-spy>{item.label}</a>)}
+    <nav class="tabs" aria-label={text.sections}>
+      {nav.map((item) => <a href={item.href} data-spy>{text.labels[item.href]}</a>)}
     </nav>
 
     <div class="right">
@@ -30,7 +35,7 @@ const email = contacts.find((c) => c.id === 'email')
           </a>
         )
       }
-      <CvMenu id="nav" class="cv" iconSize={15} align="end" />
+      <CvMenu id="nav" class="cv" iconSize={15} align="end" locale={locale} />
     </div>
   </div>
 </header>

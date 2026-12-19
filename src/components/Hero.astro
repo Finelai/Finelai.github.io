@@ -1,10 +1,16 @@
 ---
 import { contacts, site } from '../data/site.ts'
+import { hero } from '../i18n/hero.ts'
+import type { Locale } from '../i18n/types.ts'
 import CopyText from './CopyText.astro'
 import CvMenu from './CvMenu.astro'
 import Icon from './Icon.astro'
 import Portrait from './Portrait.astro'
 import Sep from './Sep.astro'
+
+interface Props { locale: Locale }
+const { locale } = Astro.props
+const text = hero[locale]
 
 /*
   A person, then what they have built — in that order and on that axis.
@@ -30,20 +36,18 @@ import Sep from './Sep.astro'
   <div class="wrap copy">
     <p class="pill" data-reveal style="--dl: 1">
       <span class="live" aria-hidden="true"></span>
-      Open to senior engineering roles
+      {text.open}
       <span class="when">
-        <Sep /> {site.availability}
+        <Sep /> {text.availability}
       </span>
     </p>
     <!-- The phone's version of the line's tail and of the portrait's caption,
          which have no room there: one is past the width of the screen, the
          other is under a 72 px portrait. -->
     <p class="sub mono" data-reveal style="--dl: 1">
-      <span class="when">{site.availability}</span>
+      <span class="when">{text.availability}</span>
       <span>
-        {site.location}, {site.timezone}
-        <Sep tight />
-        {site.hours}
+        {text.location}, {site.timezone}
       </span>
     </p>
 
@@ -53,33 +57,28 @@ import Sep from './Sep.astro'
       <figure class="me" data-reveal>
         <Portrait />
         <figcaption class="mono">
-          {site.location}
+          {text.location}
           <Sep tight />
           {site.timezone}
-          <Sep tight />
-          {site.hours}
         </figcaption>
       </figure>
       <h1 data-reveal style="--dl: 2">
         <!-- The space belongs after the break: at the start of a line it is
              collapsed away. -->
-        One engineer.
-        <br /> Every layer.
+        {text.heading[0]}
+        <br /> {text.heading[1]}
       </h1>
     </div>
 
     <p class="lede" data-reveal style="--dl: 3">
-      <strong>Full-stack AI engineer.</strong> Eight years taking products from
-      a blank plan to a running service, with interfaces people feel the quality
-      of, and the numbers to prove it. Now an AI enthusiast, integrating LLM
-      into every part of my workflow and helping others do the same.
+      <strong>{text.role}</strong> {text.description}
     </p>
 
     <div class="cta" data-reveal style="--dl: 4">
       <a class="btn btn-primary btn-lg" href="#work">
-        See the work
+        {text.work}
       </a>
-      <CvMenu id="hero" large />
+      <CvMenu id="hero" large locale={locale} />
     </div>
 
     <ul class="ids" data-reveal style="--dl: 5">
@@ -94,7 +93,7 @@ import Sep from './Sep.astro'
             <Icon name={c.icon} size={Math.round(16 * c.optical)} />
             {c.label}
           </a>
-          {c.id === 'email' && <CopyText text={site.email} />}
+          {c.id === 'email' && <CopyText text={site.email} locale={locale} />}
         </li>
       ))}
     </ul>

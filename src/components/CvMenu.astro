@@ -1,5 +1,7 @@
 ---
 import { resumes } from '../data/site.ts'
+import { common } from '../i18n/common.ts'
+import type { Locale } from '../i18n/types.ts'
 import Icon from './Icon.astro'
 
 /*
@@ -20,6 +22,7 @@ import Icon from './Icon.astro'
 */
 interface Props {
   id: string
+  locale?: Locale
   class?: string
   primary?: boolean
   large?: boolean
@@ -27,7 +30,8 @@ interface Props {
   align?: 'start' | 'center' | 'end'
 }
 
-const { id, class: cls, primary = false, large = false, iconSize, align = 'start' } = Astro.props
+const { id, locale = 'en', class: cls, primary = false, large = false, iconSize, align = 'start' } = Astro.props
+const text = common[locale].cv
 const menu = `cv-menu-${id}`
 const anchor = `--cv-${id}`
 const main = resumes[0]
@@ -40,13 +44,13 @@ const look = ['btn', primary ? 'btn-primary' : 'btn-ghost', large && 'btn-lg']
     href={main.href}
     target="_blank"
     rel="noopener"
-  >View CV</a>
+  >{text.view}</a>
   <button
     type="button"
     class:list={[...look, 'cv-more']}
     popovertarget={menu}
     aria-haspopup="menu"
-    aria-label="Other versions of the CV"
+    aria-label={text.other}
   >
     <Icon name="u-chevron-down" size={iconSize} class="chev" />
   </button>
@@ -57,7 +61,7 @@ const look = ['btn', primary ? 'btn-primary' : 'btn-ghost', large && 'btn-lg']
   class:list={['cv-menu', align]}
   popover
   role="menu"
-  aria-label="Choose a resume"
+  aria-label={text.choose}
   style={`position-anchor: ${anchor}`}
 >
   {

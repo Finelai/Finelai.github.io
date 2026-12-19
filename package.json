@@ -10,7 +10,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "lint": "biome lint .",
+    "lint": "biome check .",
     "typecheck": "astro check",
     "og": "node scripts/og.mjs",
     "favicon": "node scripts/favicon.mjs",
