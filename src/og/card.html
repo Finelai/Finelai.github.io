@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>finelai.dev — link preview</title>
+    <!--
+      The source of public/og.png, rendered by scripts/og.mjs.
+
+      It is a standalone document rather than an Astro route on purpose: the
+      card is an image, it ships once, and a page that exists only to be
+      screenshotted would otherwise be crawlable, linkable and indexable.
+
+      Exactly 1200 × 630, the size declared in the page's head. Nothing on it is
+      smaller than 19 px, because the card is usually seen at half this width in
+      a chat or a feed, and anything below that stops being readable there.
+
+      The hero, set for a card: the name as the bar prints it, the availability
+      line, the claim, and the facts the contact section ends on. The colours and
+      faces are the page's own tokens, copied here because the card is not built
+      with the page.
+
+      The sphere is text, not a picture: the Dyson sphere the page's ASCII
+      object is in the hero, in the atlas's glyphs and the page's ink. It was
+      produced once by src/ascii/export.ts, from the console of any page in
+      dev: `m.cellsToHtml(await m.sampleShape('dyson', 150, 88, 0.6, 0.4),
+      [0.902, 0.91, 0.89])`, and pasted in; regenerate it the same way if the
+      shape or the pose changes. It is drawn larger than the band it stands in,
+      so the right edge cuts it and the footer's line is its floor: at half
+      width a whole sphere in small glyphs blurs into a grey disc, a large one
+      cut by the frame still reads as the object.
+    -->
+    <style>
+      /*FONTS*/
+
+      :root {
+        --bg: #0b0d0b;
+        --line: #1d211c;
+        --fg: #e6e8e3;
+        --fg2: #b4b8b0;
+        --fg3: #8a8f87;
+        --fg4: #55594f;
+        --amber: #f2b63d;
+        --sans: "Instrument Sans Variable", sans-serif;
+        --mono: "Martian Mono Variable", monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+
+      body {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        padding: 60px 72px 52px;
+        display: flex;
+        flex-direction: column;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+        overflow: hidden;
+      }
+
+      /* The bar's name, with the prompt's tilde before it. */
+      .mark {
+        position: relative;
+        font: 500 22px / 1 var(--mono);
+        white-space: nowrap;
+      }
+
+      .mark::before {
+        content: "~ ";
+        color: var(--amber);
+      }
+
+      /* The claim sits on `margin: auto` between the name and the footer, so
+         the space left over is split above and below it. */
+      .claim {
+        position: relative;
+        margin: auto 0;
+        max-width: 640px;
+      }
+
+      /* The availability line, with the cursor standing still. */
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 13px;
+        font: 400 20px / 1 var(--mono);
+        color: var(--amber);
+      }
+
+      .live {
+        width: 11px;
+        height: 21px;
+        background: var(--amber);
+      }
+
+      h1 {
+        margin: 26px 0 24px;
+        font-size: 88px;
+        font-weight: 700;
+        line-height: 1.02;
+        letter-spacing: -0.037em;
+      }
+
+      .lede {
+        max-width: 560px;
+        font-size: 24px;
+        line-height: 1.42;
+        color: var(--fg2);
+      }
+
+      .lede strong {
+        color: var(--fg);
+        font-weight: 600;
+      }
+
+      .bottom {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-top: 1px solid var(--line);
+        padding-top: 26px;
+        font: 400 19px / 1 var(--mono);
+        color: var(--fg3);
+        white-space: nowrap;
+      }
+
+      .domain {
+        font-size: 20px;
+        color: var(--fg2);
+      }
+
+      /* The page's separator: a slash in the dimmest grey. */
+      .sep {
+        color: var(--fg4);
+        margin: 0 12px;
+      }
+
+      /* Everything above the footer's line; the sphere is cut at it. */
+      .clip {
+        position: absolute;
+        inset: 0 0 99px 0;
+        overflow: hidden;
+      }
+
+      .ascii {
+        position: absolute;
+        right: -120px;
+        top: -28px;
+        margin: 0;
+        font-family: "DM Mono", monospace;
+        font-size: 7.2px;
+        line-height: 7.2px;
+        white-space: pre;
+      }
+
+      .ascii i {
+        font-style: normal;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="clip">
+      <pre class="ascii" aria-hidden="true">
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                       <i style="color:#f8f8f7">WWWWWWWW</i>
+                                                             <i style="color:#eaebe9">@</i><i style="color:#cfd0ce">O</i><i style="color:#c2c3c0">22</i><i style="color:#999a98">"</i><i style="color:#a7a8a5">77</i><i style="color:#c2c3c0">2</i>  <i style="color:#c2c3c0">k</i><i style="color:#b4b5b3">kkkkkk]]]]]7</i>  <i style="color:#f8f8f7">@@@</i>
+                                                        <i style="color:#dddddc">&amp;</i><i style="color:#f8f8f7">WWWWWW</i><i style="color:#a7a8a5">7</i><i style="color:#c2c3c0">2</i><i style="color:#b4b5b3">]</i><i style="color:#a7a8a5">777</i>  <i style="color:#c2c3c0">k</i><i style="color:#b4b5b3">kkkkkk]]]]]</i><i style="color:#999a98">"</i><i style="color:#eaebe9">00000</i><i style="color:#a7a8a5">||=</i><i style="color:#999a98">=</i><i style="color:#cfd0ce">O</i>
+                                                     <i style="color:#f8f8f7">WWWWWWWWW</i><i style="color:#c2c3c0">2</i><i style="color:#a7a8a5">77</i><i style="color:#c2c3c0">2</i><i style="color:#a7a8a5">777</i>  <i style="color:#dddddc">&amp;</i><i style="color:#b4b5b3">kkkkkk]]]]]7</i><i style="color:#eaebe9">0000@</i><i style="color:#a7a8a5">||</i><i style="color:#999a98">===""</i><i style="color:#a7a8a5">|</i>
+                                                 <i style="color:#f8f8f7">WWWWWWWWWWWWW</i><i style="color:#a7a8a5">777</i><i style="color:#b4b5b3">]]</i><i style="color:#a7a8a5">7=</i>     <i style="color:#f8f8f7">W</i><i style="color:#cfd0ce">OO</i><i style="color:#999a98">"</i>  <i style="color:#eaebe9">00</i><i style="color:#cfd0ce">O</i><i style="color:#a7a8a5">7</i><i style="color:#dddddc">#</i><i style="color:#c2c3c0">K2</i><i style="color:#cfd0ce">O</i><i style="color:#a7a8a5">7|=</i><i style="color:#999a98">=="""""""</i>
+                                               <i style="color:#f8f8f7">WWWWWWWWW</i><i style="color:#eaebe9">0</i><i style="color:#a7a8a5">7</i><i style="color:#999a98">==="</i><i style="color:#a7a8a5">77</i>           <i style="color:#c2c3c0">2</i>    <i style="color:#eaebe9">0</i><i style="color:#dddddc">#</i><i style="color:#999a98">"</i><i style="color:#a7a8a5">7|</i> <i style="color:#c2c3c0">2</i><i style="color:#a7a8a5">777</i><i style="color:#b4b5b3">]k</i><i style="color:#a7a8a5">=</i><i style="color:#999a98">"""""</i><i style="color:#eaebe9">000</i><i style="color:#dddddc">#</i>
+                                             <i style="color:#f8f8f7">WWWWW</i><i style="color:#c2c3c0">2</i><i style="color:#999a98">===========</i><i style="color:#a7a8a5">77</i>                           <i style="color:#eaebe9">0000</i><i style="color:#b4b5b3">]</i><i style="color:#999a98">"</i><i style="color:#c2c3c0">2</i><i style="color:#eaebe9">000</i><i style="color:#dddddc">#</i><i style="color:#999a98">""</i>
+                                            <i style="color:#f8f8f7">W</i><i style="color:#dddddc">&amp;</i><i style="color:#999a98">=================</i><i style="color:#cfd0ce">OOO</i><i style="color:#c2c3c0">2</i>                        <i style="color:#b4b5b3">]</i><i style="color:#a7a8a5">=|||</i><i style="color:#cfd0ce">O</i><i style="color:#eaebe9">000</i><i style="color:#c2c3c0">K</i><i style="color:#999a98">""""</i>
+                                            <i style="color:#999a98">============"</i>   <i style="color:#cfd0ce">OOOOO</i><i style="color:#c2c3c0">2</i>                <i style="color:#eaebe9">@</i>          <i style="color:#999a98">==</i><i style="color:#a7a8a5">=|||7</i><i style="color:#999a98">"""""=</i>
+                                            <i style="color:#f8f8f7">W</i><i style="color:#999a98">======"</i><i style="color:#cfd0ce">OOO</i><i style="color:#b4b5b3">]</i><i style="color:#999a98">"</i>    <i style="color:#999a98">"=</i>      <i style="color:#f8f8f7">W</i>            <i style="color:#dddddc">#</i><i style="color:#cfd0ce">OOO</i>          <i style="color:#a7a8a5">|</i><i style="color:#999a98">=</i><i style="color:#a7a8a5">|||=</i><i style="color:#999a98">"""=</i>
+                                           <i style="color:#cfd0ce">K</i><i style="color:#b4b5b3">]</i><i style="color:#cfd0ce">O</i><i style="color:#dddddc">&amp;</i><i style="color:#a7a8a5">7</i><i style="color:#cfd0ce">OO</i><i style="color:#999a98">"==="""</i>          <i style="color:#f8f8f7">W</i><i style="color:#eaebe9">@0</i>         <i style="color:#a7a8a5">|</i><i style="color:#b4b5b3">]</i> <i style="color:#dddddc">#</i><i style="color:#cfd0ce">OOOO</i><i style="color:#b4b5b3">]</i>            <i style="color:#a7a8a5">=||</i><i style="color:#999a98">==</i>
+                                           <i style="color:#dddddc">&amp;</i><i style="color:#b4b5b3">]]</i><i style="color:#c2c3c0">2</i><i style="color:#999a98">====="""</i>           <i style="color:#eaebe9">@@@0</i>         <i style="color:#a7a8a5">|||</i> <i style="color:#c2c3c0">K</i><i style="color:#999a98">"</i><i style="color:#a7a8a5">|</i><i style="color:#cfd0ce">O</i>     <i style="color:#dddddc">#</i>
+                                   <i style="color:#f8f8f7">W</i><i style="color:#eaebe9">0</i><i style="color:#a7a8a5">|</i><i style="color:#c2c3c0">K</i>     <i style="color:#b4b5b3">]]</i><i style="color:#999a98">==="""</i>              <i style="color:#cfd0ce">O</i><i style="color:#dddddc">#</i><i style="color:#999a98">"</i>          <i style="color:#999a98">"</i><i style="color:#a7a8a5">7|</i>   <i style="color:#c2c3c0">2</i>   <i style="color:#f8f8f7">WW</i><i style="color:#cfd0ce">OOOO</i>
+                                 <i style="color:#f8f8f7">WWW</i><i style="color:#a7a8a5">||||</i><i style="color:#dddddc">&amp;</i>    <i style="color:#b4b5b3">]</i><i style="color:#999a98">""""</i>                             <i style="color:#cfd0ce">O</i><i style="color:#999a98">"</i>       <i style="color:#f8f8f7">W@</i><i style="color:#999a98">"</i><i style="color:#a7a8a5">7</i><i style="color:#cfd0ce">OOOOOO</i>           <i style="color:#eaebe9">000</i>
+                               <i style="color:#f8f8f7">WWWW</i><i style="color:#a7a8a5">|||||</i><i style="color:#999a98">"</i>     <i style="color:#b4b5b3">]</i><i style="color:#999a98">"</i>                                        <i style="color:#999a98">=====</i><i style="color:#a7a8a5">7</i><i style="color:#cfd0ce">OOOOO</i>        <i style="color:#eaebe9">@00000</i><i style="color:#dddddc">#</i>
+                              <i style="color:#f8f8f7">WWWWW</i><i style="color:#a7a8a5">|||||</i>                                                 <i style="color:#a7a8a5">7||||||</i><i style="color:#cfd0ce">OOOOO</i>      <i style="color:#a7a8a5">||</i><i style="color:#dddddc">#</i><i style="color:#eaebe9">00000</i><i style="color:#c2c3c0">K</i>
+                             <i style="color:#f8f8f7">WWWWW</i><i style="color:#b4b5b3">]</i><i style="color:#a7a8a5">||||</i><i style="color:#b4b5b3">7</i>                                                  <i style="color:#cfd0ce">K</i><i style="color:#a7a8a5">||||777</i><i style="color:#cfd0ce">OO</i><i style="color:#c2c3c0">k</i>     <i style="color:#a7a8a5">77777</i><i style="color:#eaebe9">000000</i>
+                            <i style="color:#f8f8f7">WWWWWW</i><i style="color:#a7a8a5">|||||</i>                                                    <i style="color:#c2c3c0">K</i><i style="color:#a7a8a5">7777777</i>      <i style="color:#a7a8a5">77777</i><i style="color:#b4b5b3">77</i><i style="color:#dddddc">#</i><i style="color:#eaebe9">00000</i><i style="color:#b4b5b3">]</i>
+                            <i style="color:#f8f8f7">WWWW@</i><i style="color:#c2c3c0">K</i><i style="color:#a7a8a5">||||</i><i style="color:#b4b5b3">7</i>                <i style="color:#f8f8f7">WW</i><i style="color:#eaebe9">@0</i>       <i style="color:#dddddc">############&amp;&amp;&amp;&amp;&amp;&amp;</i><i style="color:#cfd0ce">&amp;&amp;&amp;&amp;OOO</i><i style="color:#dddddc">#</i><i style="color:#eaebe9">0</i><i style="color:#b4b5b3">]]]</i><i style="color:#999a98">"</i>       <i style="color:#dddddc">&amp;</i><i style="color:#999a98">=</i><i style="color:#b4b5b3">]]]]]]]]</i><i style="color:#eaebe9">000</i><i style="color:#a7a8a5">7</i><i style="color:#999a98">=</i>
+                           <i style="color:#f8f8f7">WWWW@</i><i style="color:#dddddc">#</i><i style="color:#999a98">"</i><i style="color:#a7a8a5">7|||</i>         <i style="color:#f8f8f7">@</i><i style="color:#eaebe9">00000000000</i><i style="color:#a7a8a5">|</i><i style="color:#c2c3c0">2</i>     <i style="color:#dddddc">###########&amp;&amp;&amp;&amp;&amp;&amp;</i><i style="color:#cfd0ce">&amp;&amp;&amp;&amp;OOOOOO</i><i style="color:#c2c3c0">2</i>       <i style="color:#f8f8f7">W</i><i style="color:#b4b5b3">k</i><i style="color:#cfd0ce">OOOO</i><i style="color:#b4b5b3">]]]]]]]k</i><i style="color:#999a98">=</i><i style="color:#a7a8a5">==|</i>
+                          <i style="color:#f8f8f7">WWWW</i><i style="color:#a7a8a5">7</i><i style="color:#999a98">"""""""</i>    <i style="color:#eaebe9">00000000000000000</i><i style="color:#a7a8a5">||</i>     <i style="color:#dddddc">##########&amp;&amp;&amp;&amp;&amp;&amp;</i><i style="color:#cfd0ce">&amp;&amp;&amp;&amp;OOOOOOO</i>     <i style="color:#f8f8f7">W</i><i style="color:#eaebe9">0</i><i style="color:#b4b5b3">kkkk</i><i style="color:#cfd0ce">OOOO</i><i style="color:#b4b5b3">kkkkkkk</i><i style="color:#a7a8a5">|||</i>
+                         <i style="color:#f8f8f7">WWW</i><i style="color:#a7a8a5">|</i><i style="color:#999a98">====="</i><i style="color:#a7a8a5">|</i> <i style="color:#eaebe9">000000000000000000000</i><i style="color:#dddddc">0</i><i style="color:#a7a8a5">||</i>    <i style="color:#f8f8f7">W</i><i style="color:#dddddc">########&amp;&amp;&amp;&amp;&amp;&amp;&amp;</i><i style="color:#cfd0ce">&amp;&amp;&amp;&amp;OOOOOOOO</i>   <i style="color:#cfd0ce">O</i><i style="color:#c2c3c0">22222222</i><i style="color:#dddddc">#</i><i style="color:#cfd0ce">OOO</i><i style="color:#c2c3c0">kk</i><i style="color:#b4b5b3">kkk</i><i style="color:#a7a8a5">|||</i><i style="color:#f8f8f7">W</i><i style="color:#eaebe9">@000</i><i style="color:#a7a8a5">|</i>
+                         <i style="color:#f8f8f7">W</i><i style="color:#c2c3c0">2</i><i style="color:#999a98">======</i><i style="color:#a7a8a5">7</i>  <i style="color:#eaebe9">000000000000000000</i><i style="color:#dddddc">00###</i><i style="color:#a7a8a5">||</i>  <i style="color:#f8f8f7">WWW</i><i style="color:#dddddc">#######&amp;&amp;&amp;&amp;&amp;&amp;</i><i style="color:#cfd0ce">&amp;&amp;&amp;&amp;&amp;OOOOOOOOK</i><i style="color:#a7a8a5">|</i>  <i style="color:#c2c3c0">2222222222K</i><i style="color:#cfd0ce">OOO</i><i style="color:#c2c3c0">22</i><i style="color:#a7a8a5">7||</i>  <i style="color:#c2c3c0">2</i><i style="color:#eaebe9">00000</i><i style="color:#999a98">=</i>
+                         <i style="color:#999a98">======</i><i style="color:#a7a8a5">=|=</i>  <i style="color:#eaebe9">000000000000000</i><i style="color:#dddddc">0#######</i><i style="color:#a7a8a5">||</i><i style="color:#f8f8f7">WWWWW</i><i style="color:#dddddc">#####&amp;&amp;&amp;&amp;&amp;&amp;&amp;</i><i style="color:#cfd0ce">&amp;&amp;&amp;&amp;OOOOOOOOOKK</i><i style="color:#a7a8a5">||</i>  <i style="color:#c2c3c0">KKKKKKKKKK2</i><i style="color:#cfd0ce">OOO</i><i style="color:#b4b5b3">]</i>    <i style="color:#c2c3c0">222</i><i style="color:#eaebe9">00000</i>
+                        <i style="color:#b4b5b3">k</i><i style="color:#999a98">=====</i><i style="color:#a7a8a5">7||</i><i style="color:#999a98">==</i> <i style="color:#f8f8f7">W</i><i style="color:#eaebe9">000000000</i><i style="color:#dddddc">00###########</i><i style="color:#a7a8a5">||</i><i style="color:#f8f8f7">WWW@@</i><i style="color:#dddddc">###&amp;&amp;&amp;&amp;&amp;&amp;&amp;</i><i style="color:#cfd0ce">&amp;&amp;&amp;&amp;&amp;OOOOOOOOOKKK</i><i style="color:#b4b5b3">]</i><i style="color:#a7a8a5">||</i>  <i style="color:#cfd0ce">KKKK</i><i style="color:#c2c3c0">KKKKKK</i><i style="color:#cfd0ce">O</i><i style="color:#a7a8a5">|7</i>    <i style="color:#c2c3c0">KKKK</i><i style="color:#eaebe9">000000</i>
+                        <i style="color:#cfd0ce">OOOOO</i><i style="color:#b4b5b3">k</i><i style="color:#a7a8a5">7||</i><i style="color:#999a98">=</i><i style="color:#eaebe9">0</i>  <i style="color:#eaebe9">00000</i><i style="color:#dddddc">0################</i><i style="color:#a7a8a5">||</i><i style="color:#f8f8f7">@@@</i><i style="color:#eaebe9">@@</i><i style="color:#dddddc">#&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;</i><i style="color:#cfd0ce">&amp;&amp;&amp;&amp;&amp;OOOOOOOOOKKK</i><i style="color:#c2c3c0">K</i><i style="color:#cfd0ce">K</i><i style="color:#a7a8a5">||</i>  <i style="color:#cfd0ce">OOOOOKKKK</i><i style="color:#b4b5b3">k]</i>     <i style="color:#c2c3c0">KKK</i><i style="color:#eaebe9">00000</i><i style="color:#a7a8a5">|</i><i style="color:#b4b5b3">]</i><i style="color:#eaebe9">0</i>
+                       <i style="color:#c2c3c0">2</i><i style="color:#999a98">=="</i><i style="color:#b4b5b3">]]]</i><i style="color:#a7a8a5">||=|</i><i style="color:#eaebe9">00</i><i style="color:#999a98">"</i><i style="color:#dddddc">0#####################</i><i style="color:#a7a8a5">||</i><i style="color:#eaebe9">@@@@@</i><i style="color:#dddddc">#&amp;&amp;&amp;&amp;&amp;&amp;</i><i style="color:#cfd0ce">&amp;&amp;&amp;&amp;&amp;OOOOOOOOOKKK</i><i style="color:#c2c3c0">KK</i><i style="color:#b4b5b3">]</i><i style="color:#cfd0ce">OO</i><i style="color:#a7a8a5">||</i>  <i style="color:#cfd0ce">OOOO</i><i style="color:#c2c3c0">2</i><i style="color:#b4b5b3">]</i><i style="color:#c2c3c0">2</i>       <i style="color:#cfd0ce">KKKK</i><i style="color:#eaebe9">00000</i><i style="color:#a7a8a5">|||</i><i style="color:#c2c3c0">2</i>
+                        <i style="color:#999a98">=====</i><i style="color:#b4b5b3">7</i><i style="color:#a7a8a5">||</i><i style="color:#999a98">=</i><i style="color:#eaebe9">00</i><i style="color:#999a98">""</i><i style="color:#dddddc">######################</i><i style="color:#a7a8a5">||</i><i style="color:#eaebe9">@00000</i><i style="color:#dddddc">&amp;&amp;&amp;&amp;</i><i style="color:#cfd0ce">&amp;&amp;&amp;&amp;&amp;OOOOOOOOOOKKK</i><i style="color:#c2c3c0">KKK</i><i style="color:#999a98">"</i><i style="color:#cfd0ce">OO</i><i style="color:#c2c3c0">K</i><i style="color:#a7a8a5">||</i> <i style="color:#c2c3c0">2</i><i style="color:#b4b5b3">k</i>        <i style="color:#eaebe9">0</i><i style="color:#cfd0ce">OOOOOO</i><i style="color:#eaebe9">000000</i><i style="color:#a7a8a5">=||7</i>
+                        <i style="color:#a7a8a5">7</i><i style="color:#999a98">====</i><i style="color:#a7a8a5">7||</i><i style="color:#999a98">=</i><i style="color:#eaebe9">00</i><i style="color:#999a98">""</i><i style="color:#dddddc">####################&amp;&amp;</i><i style="color:#999a98">"</i><i style="color:#a7a8a5">|</i><i style="color:#eaebe9">000000</i><i style="color:#b4b5b3">k7</i><i style="color:#a7a8a5">|=</i><i style="color:#999a98">""""""""</i><i style="color:#a7a8a5">=|7</i><i style="color:#b4b5b3">]</i><i style="color:#c2c3c0">22</i><i style="color:#cfd0ce">KK</i><i style="color:#c2c3c0">KKKKK</i><i style="color:#999a98">"</i><i style="color:#cfd0ce">O</i><i style="color:#999a98">"</i><i style="color:#c2c3c0">k</i>          <i style="color:#dddddc">#</i><i style="color:#cfd0ce">&amp;OOO</i><i style="color:#dddddc">#</i><i style="color:#cfd0ce">OOOO</i><i style="color:#eaebe9">000000</i><i style="color:#999a98">=</i><i style="color:#a7a8a5">=|7</i><i style="color:#b4b5b3">]</i>
+                       <i style="color:#cfd0ce">OOOO</i><i style="color:#dddddc">&amp;</i><i style="color:#999a98">==</i><i style="color:#a7a8a5">|=</i><i style="color:#eaebe9">00</i><i style="color:#999a98">"""</i><i style="color:#dddddc">############&amp;</i><i style="color:#c2c3c0">K</i><i style="color:#a7a8a5">7</i><i style="color:#999a98">""</i><i style="color:#b4b5b3">]]]]]</i><i style="color:#eaebe9">00</i><i style="color:#dddddc">00#########&amp;&amp;</i><i style="color:#cfd0ce">&amp;&amp;OOOK</i><i style="color:#c2c3c0">K22k</i><i style="color:#b4b5b3">k]]</i><i style="color:#a7a8a5">7||</i><i style="color:#999a98">==</i><i style="color:#a7a8a5">=</i><i style="color:#b4b5b3">]</i>        <i style="color:#eaebe9">@</i><i style="color:#dddddc">&amp;&amp;&amp;&amp;&amp;</i><i style="color:#cfd0ce">&amp;&amp;&amp;&amp;OOOO</i><i style="color:#eaebe9">00000</i><i style="color:#c2c3c0">K</i><i style="color:#999a98">=</i><i style="color:#a7a8a5">=|7</i><i style="color:#b4b5b3">]</i>
+                       <i style="color:#cfd0ce">OOOOO</i><i style="color:#a7a8a5">==</i><i style="color:#999a98">"</i><i style="color:#a7a8a5">=</i><i style="color:#eaebe9">00</i><i style="color:#999a98">"""</i><i style="color:#dddddc">#####</i><i style="color:#c2c3c0">K</i><i style="color:#b4b5b3">]</i><i style="color:#999a98">"</i><i style="color:#b4b5b3">]]]]</i><i style="color:#a7a8a5">=||</i><i style="color:#dddddc">#</i>   <i style="color:#eaebe9">0</i><i style="color:#dddddc">############&amp;&amp;&amp;</i><i style="color:#cfd0ce">&amp;&amp;OOOK</i><i style="color:#c2c3c0">KK22k</i><i style="color:#b4b5b3">k]]</i><i style="color:#a7a8a5">7||</i><i style="color:#999a98">=""=</i><i style="color:#a7a8a5">7</i>    <i style="color:#eaebe9">0</i> <i style="color:#cfd0ce">&amp;</i><i style="color:#dddddc">#&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;</i><i style="color:#eaebe9">@</i><i style="color:#cfd0ce">OO&amp;</i><i style="color:#eaebe9">00000</i><i style="color:#999a98">==</i><i style="color:#a7a8a5">=|7</i><i style="color:#b4b5b3">7</i>
+                       <i style="color:#cfd0ce">OOOOO</i><i style="color:#b4b5b3">]</i><i style="color:#f8f8f7">@</i><i style="color:#eaebe9">000</i><i style="color:#c2c3c0">2</i><i style="color:#999a98">""""</i><i style="color:#a7a8a5">7|</i><i style="color:#b4b5b3">]]]</i><i style="color:#c2c3c0">2</i><i style="color:#999a98">"</i> <i style="color:#eaebe9">@@</i><i style="color:#a7a8a5">=|||77</i><i style="color:#b4b5b3">7]</i><i style="color:#eaebe9">0</i><i style="color:#dddddc">##&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;</i><i style="color:#cfd0ce">&amp;&amp;OOOOOK</i><i style="color:#c2c3c0">KK22</i><i style="color:#b4b5b3">kk]]</i><i style="color:#a7a8a5">7||</i><i style="color:#999a98">="""=</i><i style="color:#a7a8a5">7</i><i style="color:#dddddc">###</i><i style="color:#a7a8a5">||</i>  <i style="color:#dddddc">#######&amp;&amp;&amp;&amp;&amp;</i><i style="color:#cfd0ce">OOO</i><i style="color:#eaebe9">00000</i><i style="color:#999a98">==</i><i style="color:#a7a8a5">=|7</i><i style="color:#b4b5b3">7</i>
+                       <i style="color:#cfd0ce">OOOOO</i><i style="color:#a7a8a5">|7||||</i><i style="color:#999a98">""""""""""</i> <i style="color:#eaebe9">@@@</i><i style="color:#a7a8a5">|||77</i><i style="color:#b4b5b3">7]]</i><i style="color:#dddddc">#&amp;&amp;</i><i style="color:#cfd0ce">&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;OOOOOOK</i><i style="color:#c2c3c0">KK222</i><i style="color:#b4b5b3">kk]]</i><i style="color:#a7a8a5">77|=</i><i style="color:#999a98">="""=</i><i style="color:#a7a8a5">=</i><i style="color:#b4b5b3">]</i><i style="color:#dddddc">####</i><i style="color:#a7a8a5">||</i> <i style="color:#dddddc">###########&amp;#</i><i style="color:#cfd0ce">O</i><i style="color:#eaebe9">000000</i><i style="color:#999a98">==</i><i style="color:#a7a8a5">=|7</i><i style="color:#b4b5b3">]</i>
+                       <i style="color:#cfd0ce">OOOOO</i><i style="color:#999a98">"</i><i style="color:#a7a8a5">7|</i> <i style="color:#a7a8a5">7|||</i><i style="color:#999a98">""""""""</i> <i style="color:#eaebe9">@@</i><i style="color:#c2c3c0">2</i><i style="color:#a7a8a5">||77</i><i style="color:#b4b5b3">7]]]k</i><i style="color:#cfd0ce">&amp;OOOOOOOOOOOKK</i><i style="color:#c2c3c0">KKK222</i><i style="color:#b4b5b3">kk]]7</i><i style="color:#a7a8a5">7||</i><i style="color:#999a98">="""""=</i><i style="color:#a7a8a5">|</i><i style="color:#dddddc">#####</i><i style="color:#a7a8a5">||</i>  <i style="color:#dddddc">###########</i><i style="color:#a7a8a5">7</i><i style="color:#999a98">"</i><i style="color:#dddddc">#</i><i style="color:#eaebe9">0000</i><i style="color:#999a98">===</i><i style="color:#a7a8a5">=|7</i><i style="color:#b4b5b3">]</i>
+                       <i style="color:#dddddc">#</i><i style="color:#cfd0ce">OOOO</i><i style="color:#c2c3c0">2</i><i style="color:#a7a8a5">7|</i>    <i style="color:#a7a8a5">7||||</i><i style="color:#999a98">"""=</i> <i style="color:#eaebe9">@@</i><i style="color:#a7a8a5">||77</i><i style="color:#b4b5b3">7]]]kk</i><i style="color:#cfd0ce">OOKK</i><i style="color:#c2c3c0">KKKKKKKK22222</i><i style="color:#b4b5b3">kkk]]7</i><i style="color:#a7a8a5">7||=</i><i style="color:#999a98">=""""""</i><i style="color:#a7a8a5">=7</i><i style="color:#eaebe9">00000</i><i style="color:#a7a8a5">||</i>  <i style="color:#eaebe9">000</i><i style="color:#dddddc">0####</i><i style="color:#a7a8a5">|||||</i>  <i style="color:#a7a8a5">7777</i><i style="color:#999a98">"=</i><i style="color:#a7a8a5">||7</i><i style="color:#b4b5b3">]</i>
+                       <i style="color:#eaebe9">0</i><i style="color:#cfd0ce">OOOOO</i><i style="color:#b4b5b3">]</i><i style="color:#a7a8a5">|</i>        <i style="color:#b4b5b3">k</i><i style="color:#a7a8a5">|||</i> <i style="color:#eaebe9">@@@</i><i style="color:#a7a8a5">|77</i><i style="color:#b4b5b3">7]]]kk</i><i style="color:#c2c3c0">k2K2222222222k</i><i style="color:#b4b5b3">kkkk]]]</i><i style="color:#a7a8a5">77||=</i><i style="color:#999a98">="""""""=</i><i style="color:#a7a8a5">|</i><i style="color:#eaebe9">000000</i><i style="color:#a7a8a5">||</i><i style="color:#b4b5b3">k</i> <i style="color:#eaebe9">000</i><i style="color:#c2c3c0">K</i><i style="color:#a7a8a5">|||||</i>        <i style="color:#a7a8a5">||||</i><i style="color:#999a98">=</i><i style="color:#a7a8a5">|7</i><i style="color:#b4b5b3">k</i>
+                        <i style="color:#cfd0ce">OOOOO</i><i style="color:#999a98">"</i><i style="color:#a7a8a5">7</i>    <i style="color:#dddddc">#</i><i style="color:#b4b5b3">k</i><i style="color:#a7a8a5">|||</i>    <i style="color:#dddddc">#</i><i style="color:#a7a8a5">|||</i><i style="color:#999a98">"</i><i style="color:#b4b5b3">7]]]kkk</i><i style="color:#c2c3c0">22</i><i style="color:#cfd0ce">O</i><i style="color:#c2c3c0">22k</i><i style="color:#b4b5b3">kkkkkkk]]]]]</i><i style="color:#a7a8a5">777||=</i><i style="color:#999a98">=""""""""=</i><i style="color:#a7a8a5">|</i><i style="color:#c2c3c0">k</i><i style="color:#eaebe9">000000</i><i style="color:#cfd0ce">O</i><i style="color:#a7a8a5">||</i>  <i style="color:#a7a8a5">||||</i>             <i style="color:#a7a8a5">||||</i><i style="color:#999a98">"</i><i style="color:#b4b5b3">7</i>
+                        <i style="color:#eaebe9">0</i><i style="color:#b4b5b3">]</i><i style="color:#999a98">""</i><i style="color:#a7a8a5">||7</i><i style="color:#f8f8f7">W</i><i style="color:#cfd0ce">&amp;OOO</i><i style="color:#a7a8a5">|||||</i>         <i style="color:#a7a8a5">|||||</i><i style="color:#999a98">"</i><i style="color:#a7a8a5">7</i><i style="color:#c2c3c0">222</i><i style="color:#b4b5b3">kk]]]]]]7</i><i style="color:#a7a8a5">7777|||</i><i style="color:#999a98">==""""""""""=</i><i style="color:#a7a8a5">|</i><i style="color:#b4b5b3">k</i><i style="color:#eaebe9">00</i><i style="color:#b4b5b3">]</i><i style="color:#a7a8a5">||||||</i>             <i style="color:#eaebe9">0000@@</i>  <i style="color:#a7a8a5">||||</i><i style="color:#b4b5b3">]</i>
+                        <i style="color:#eaebe9">0</i><i style="color:#a7a8a5">||||</i><i style="color:#dddddc">&amp;</i><i style="color:#cfd0ce">OOOOOO</i><i style="color:#dddddc">&amp;</i><i style="color:#a7a8a5">||||7</i>                 <i style="color:#b4b5b3">]</i> <i style="color:#b4b5b3">]</i><i style="color:#a7a8a5">7777|||||=</i><i style="color:#999a98">==="""""""""""=</i><i style="color:#a7a8a5">|7||</i>                     <i style="color:#eaebe9">000000</i><i style="color:#999a98">"==</i>
+                         <i style="color:#a7a8a5">==</i><i style="color:#f8f8f7">@</i><i style="color:#cfd0ce">&amp;OOOOOOOO</i><i style="color:#a7a8a5">|||||</i>                     <i style="color:#a7a8a5">7||</i><i style="color:#999a98">===""""""""""""""==</i><i style="color:#a7a8a5">|7</i>         <i style="color:#eaebe9">@@@</i><i style="color:#a7a8a5">|</i>            <i style="color:#eaebe9">00000</i><i style="color:#999a98">"===</i><i style="color:#a7a8a5">=</i><i style="color:#c2c3c0">2</i>
+                          <i style="color:#a7a8a5">|</i><i style="color:#cfd0ce">KOOOOOOOOOO</i><i style="color:#a7a8a5">||||7</i>                     <i style="color:#eaebe9">0</i><i style="color:#b4b5b3">]</i><i style="color:#a7a8a5">7|</i><i style="color:#999a98">===""""""""===</i><i style="color:#a7a8a5">|7</i><i style="color:#b4b5b3">]</i><i style="color:#eaebe9">@@@@@@@@@@@@@@</i><i style="color:#a7a8a5">||</i>          <i style="color:#eaebe9">00000</i><i style="color:#dddddc">#</i><i style="color:#999a98">===</i><i style="color:#a7a8a5">=||</i><i style="color:#c2c3c0">2</i>
+                          <i style="color:#dddddc">&amp;</i><i style="color:#cfd0ce">OOOOOOOKKKKO</i><i style="color:#a7a8a5">|||||</i>                    <i style="color:#eaebe9">0</i><i style="color:#cfd0ce">&amp;</i><i style="color:#dddddc">&amp;&amp;&amp;</i><i style="color:#b4b5b3">]</i><i style="color:#a7a8a5">7||||||||7</i><i style="color:#b4b5b3">]</i>   <i style="color:#eaebe9">@@@@@@@@@@@@@@@</i><i style="color:#a7a8a5">||</i>         <i style="color:#eaebe9">@00000</i><i style="color:#999a98">"===</i><i style="color:#a7a8a5">||7</i>
+                           <i style="color:#dddddc">#</i><i style="color:#cfd0ce">OOOOKKKK</i><i style="color:#c2c3c0">KKK</i><i style="color:#b4b5b3">]</i><i style="color:#a7a8a5">||||</i><i style="color:#c2c3c0">2</i>                   <i style="color:#eaebe9">0</i><i style="color:#dddddc">&amp;&amp;&amp;######</i><i style="color:#eaebe9">000000</i><i style="color:#b4b5b3">]</i>   <i style="color:#eaebe9">@@@@@@@@@@@@@@@</i><i style="color:#a7a8a5">||</i>         <i style="color:#eaebe9">00000</i><i style="color:#999a98">"===</i><i style="color:#a7a8a5">=||</i><i style="color:#b4b5b3">]</i>
+                            <i style="color:#cfd0ce">OOOKK</i><i style="color:#c2c3c0">KKKKKKK</i><i style="color:#a7a8a5">|||||</i>                   <i style="color:#eaebe9">0</i><i style="color:#dddddc">&amp;&amp;&amp;######</i><i style="color:#eaebe9">000000</i><i style="color:#b4b5b3">]</i>   <i style="color:#eaebe9">@@@@@@@</i><i style="color:#f8f8f7">@@@@@@@</i><i style="color:#c2c3c0">k</i><i style="color:#a7a8a5">||</i>        <i style="color:#eaebe9">00000</i><i style="color:#b4b5b3">]</i><i style="color:#999a98">===</i><i style="color:#a7a8a5">=||7</i>
+                            <i style="color:#cfd0ce">&amp;OOK</i><i style="color:#c2c3c0">KKKKKK222</i><i style="color:#a7a8a5">||||</i><i style="color:#999a98">=</i>                  <i style="color:#eaebe9">0</i><i style="color:#dddddc">&amp;&amp;######</i><i style="color:#eaebe9">0000000</i><i style="color:#b4b5b3">7</i>   <i style="color:#eaebe9">@@@@@</i><i style="color:#f8f8f7">@@@@@@@@@</i><i style="color:#a7a8a5">|||</i>       <i style="color:#eaebe9">00000</i><i style="color:#999a98">"===</i><i style="color:#a7a8a5">=||7</i><i style="color:#b4b5b3">k</i>
+                             <i style="color:#cfd0ce">OOO</i><i style="color:#c2c3c0">KKK2222222</i><i style="color:#a7a8a5">|=</i>                    <i style="color:#eaebe9">0</i><i style="color:#dddddc">&amp;&amp;#####0</i><i style="color:#eaebe9">0000000</i><i style="color:#b4b5b3">7</i>   <i style="color:#eaebe9">@@@@</i><i style="color:#f8f8f7">@@@@@</i><i style="color:#cfd0ce">&amp;</i><i style="color:#999a98">=""""</i><i style="color:#a7a8a5">|</i><i style="color:#b4b5b3">k</i>       <i style="color:#cfd0ce">&amp;</i><i style="color:#eaebe9">000</i><i style="color:#999a98">"===</i><i style="color:#a7a8a5">=||7</i><i style="color:#999a98">"</i>
+                              <i style="color:#cfd0ce">OOO</i><i style="color:#c2c3c0">K22222</i><i style="color:#a7a8a5">7777</i><i style="color:#b4b5b3">7]</i>                   <i style="color:#eaebe9">0</i><i style="color:#999a98">"""""""""""""""</i><i style="color:#b4b5b3">7</i>   <i style="color:#a7a8a5">|</i><i style="color:#999a98">"""""""""""""</i><i style="color:#c2c3c0">2</i>           <i style="color:#c2c3c0">K</i><i style="color:#999a98">====</i><i style="color:#a7a8a5">=||7</i><i style="color:#c2c3c0">k</i>
+                               <i style="color:#cfd0ce">K</i><i style="color:#dddddc">&amp;</i><i style="color:#cfd0ce">O</i><i style="color:#c2c3c0">22</i><i style="color:#b4b5b3">]</i><i style="color:#999a98">"</i><i style="color:#c2c3c0">2</i><i style="color:#a7a8a5">7777</i><i style="color:#b4b5b3">]]</i><i style="color:#a7a8a5">|</i> <i style="color:#f8f8f7">W</i><i style="color:#cfd0ce">O</i><i style="color:#b4b5b3">k</i><i style="color:#c2c3c0">2222</i><i style="color:#cfd0ce">K</i><i style="color:#dddddc">#</i>        <i style="color:#999a98">"""""""""""""""""</i>    <i style="color:#999a98">=</i><i style="color:#c2c3c0">2</i>       <i style="color:#eaebe9">@</i><i style="color:#f8f8f7">@@</i><i style="color:#a7a8a5">7</i>             <i style="color:#f8f8f7">@</i><i style="color:#b4b5b3">]</i><i style="color:#999a98">=</i><i style="color:#a7a8a5">=||7|</i>
+                                <i style="color:#cfd0ce">K</i><i style="color:#dddddc">&amp;</i><i style="color:#cfd0ce">O</i><i style="color:#999a98">"</i><i style="color:#a7a8a5">77|</i><i style="color:#eaebe9">0</i><i style="color:#b4b5b3">77]]</i><i style="color:#f8f8f7">WWW</i><i style="color:#a7a8a5">|||</i><i style="color:#c2c3c0">2222KK</i><i style="color:#cfd0ce">KOOOO</i><i style="color:#a7a8a5">|</i>   <i style="color:#eaebe9">@</i><i style="color:#dddddc">&amp;#####</i><i style="color:#eaebe9">0000000</i><i style="color:#a7a8a5">7</i>    <i style="color:#eaebe9">@@@@</i><i style="color:#f8f8f7">@@@@@@@@@</i><i style="color:#a7a8a5">||</i><i style="color:#dddddc">#</i>          <i style="color:#f8f8f7">W</i><i style="color:#a7a8a5">|</i><i style="color:#c2c3c0">2</i><i style="color:#eaebe9">0</i><i style="color:#b4b5b3">]</i><i style="color:#a7a8a5">|7</i><i style="color:#b4b5b3">k</i>
+                                 <i style="color:#cfd0ce">K</i><i style="color:#a7a8a5">7||||</i><i style="color:#eaebe9">00</i><i style="color:#c2c3c0">2</i><i style="color:#f8f8f7">WW</i><i style="color:#dddddc">#</i><i style="color:#b4b5b3">k</i><i style="color:#a7a8a5">|||||</i><i style="color:#b4b5b3">k</i><i style="color:#c2c3c0">2KKK</i><i style="color:#cfd0ce">KOOOO</i><i style="color:#c2c3c0">2</i>  <i style="color:#eaebe9">00</i><i style="color:#dddddc">&amp;#####0</i><i style="color:#eaebe9">000000</i><i style="color:#b4b5b3">7</i>    <i style="color:#eaebe9">@@@@@</i><i style="color:#f8f8f7">@@@@@@@</i><i style="color:#a7a8a5">|||</i>          <i style="color:#c2c3c0">2</i><i style="color:#a7a8a5">777||</i><i style="color:#eaebe9">0</i><i style="color:#b4b5b3">k</i>
+                                   <i style="color:#a7a8a5">||</i><i style="color:#eaebe9">000</i><i style="color:#cfd0ce">K</i><i style="color:#b4b5b3">kk]]]]</i><i style="color:#a7a8a5">||||||</i><i style="color:#c2c3c0">KKK</i><i style="color:#cfd0ce">KOOOOO</i>  <i style="color:#c2c3c0">2</i><i style="color:#eaebe9">00</i><i style="color:#dddddc">#####0</i><i style="color:#eaebe9">000000</i><i style="color:#b4b5b3">7</i>   <i style="color:#eaebe9">@@@@@@@</i><i style="color:#f8f8f7">@@@@@</i><i style="color:#cfd0ce">&amp;</i><i style="color:#a7a8a5">|||</i>        <i style="color:#f8f8f7">@</i><i style="color:#cfd0ce">O</i> <i style="color:#a7a8a5">77777</i>
+                                     <i style="color:#cfd0ce">O</i><i style="color:#eaebe9">0</i><i style="color:#cfd0ce">O</i><i style="color:#b4b5b3">k]]]]]]]]</i><i style="color:#a7a8a5">|||||</i><i style="color:#c2c3c0">KK</i><i style="color:#cfd0ce">KOOOOO</i>   <i style="color:#eaebe9">00</i><i style="color:#dddddc">######</i><i style="color:#eaebe9">000000</i><i style="color:#b4b5b3">7</i>   <i style="color:#eaebe9">@@@@@@@@@</i><i style="color:#f8f8f7">@@</i><i style="color:#dddddc">&amp;</i><i style="color:#a7a8a5">|||</i>       <i style="color:#f8f8f7">@</i><i style="color:#eaebe9">0000</i><i style="color:#b4b5b3">k</i><i style="color:#a7a8a5">7</i><i style="color:#b4b5b3">]</i>
+                                      <i style="color:#c2c3c0">k</i><i style="color:#b4b5b3">k</i><i style="color:#cfd0ce">OO</i><i style="color:#b4b5b3">]]]]]77</i><i style="color:#a7a8a5">7||||||</i><i style="color:#cfd0ce">&amp;</i><i style="color:#999a98">""=</i><i style="color:#a7a8a5">7</i><i style="color:#cfd0ce">KO</i>  <i style="color:#eaebe9">00</i><i style="color:#dddddc">######0</i><i style="color:#eaebe9">00000</i><i style="color:#b4b5b3">7</i>   <i style="color:#eaebe9">@@@</i><i style="color:#f8f8f7">@</i><i style="color:#eaebe9">@</i><i style="color:#dddddc">#</i><i style="color:#cfd0ce">K</i><i style="color:#c2c3c0">2</i><i style="color:#b4b5b3">kkk7</i><i style="color:#a7a8a5">||</i><i style="color:#b4b5b3">]</i>   <i style="color:#f8f8f7">W</i><i style="color:#eaebe9">@@0000000</i><i style="color:#b4b5b3">k</i>
+                                        <i style="color:#b4b5b3">k</i><i style="color:#cfd0ce">KOO</i><i style="color:#b4b5b3">]7</i><i style="color:#a7a8a5">77777</i><i style="color:#b4b5b3">7</i><i style="color:#a7a8a5">|||||</i><i style="color:#b4b5b3">7</i><i style="color:#999a98">"""=</i>   <i style="color:#c2c3c0">2</i><i style="color:#eaebe9">0</i><i style="color:#a7a8a5">|||77777</i><i style="color:#b4b5b3">7]]]7</i>   <i style="color:#c2c3c0">2</i><i style="color:#b4b5b3">]]]]kkkkkkk</i><i style="color:#a7a8a5">7</i><i style="color:#f8f8f7">@@@@@</i><i style="color:#eaebe9">@0000000</i><i style="color:#c2c3c0">k</i>
+                                          <i style="color:#b4b5b3">]</i><i style="color:#c2c3c0">K</i><i style="color:#cfd0ce">OO</i><i style="color:#a7a8a5">777777</i><i style="color:#b4b5b3">k</i><i style="color:#a7a8a5">||||</i><i style="color:#cfd0ce">OOOOO&amp;&amp;</i>  <i style="color:#eaebe9">0</i><i style="color:#a7a8a5">|</i><i style="color:#eaebe9">0</i><i style="color:#dddddc">#####</i><i style="color:#eaebe9">@000</i><i style="color:#b4b5b3">]</i>    <i style="color:#dddddc">&amp;</i><i style="color:#b4b5b3">]]]]]k</i><i style="color:#a7a8a5">|</i><i style="color:#999a98">"</i><i style="color:#a7a8a5">|</i> <i style="color:#f8f8f7">W@@W@</i><i style="color:#eaebe9">00000000</i><i style="color:#a7a8a5">7</i>
+                                            <i style="color:#b4b5b3">]7</i><i style="color:#cfd0ce">OO</i><i style="color:#b4b5b3">]</i><i style="color:#a7a8a5">7||||</i><i style="color:#b4b5b3">]</i><i style="color:#a7a8a5">||</i><i style="color:#eaebe9">00</i><i style="color:#cfd0ce">OOO&amp;&amp;</i><i style="color:#c2c3c0">2</i>  <i style="color:#eaebe9">00</i><i style="color:#dddddc">#####</i><i style="color:#eaebe9">@0</i><i style="color:#dddddc">##</i><i style="color:#c2c3c0">2</i>   <i style="color:#eaebe9">0</i><i style="color:#f8f8f7">@</i><i style="color:#c2c3c0">K22</i>      <i style="color:#f8f8f7">@@</i><i style="color:#eaebe9">@</i><i style="color:#c2c3c0">K</i><i style="color:#eaebe9">00000000</i><i style="color:#b4b5b3">]</i>
+                                              <i style="color:#b4b5b3">k7</i><i style="color:#c2c3c0">k</i><i style="color:#cfd0ce">OO</i><i style="color:#a7a8a5">|||</i><i style="color:#cfd0ce">O</i><i style="color:#999a98">"""</i><i style="color:#dddddc">###</i><i style="color:#cfd0ce">&amp;&amp;</i><i style="color:#dddddc">&amp;&amp;</i><i style="color:#c2c3c0">2</i> <i style="color:#eaebe9">000</i><i style="color:#dddddc">####</i><i style="color:#eaebe9">00</i><i style="color:#dddddc">0#</i><i style="color:#a7a8a5">7</i>  <i style="color:#dddddc">###</i><i style="color:#c2c3c0">KK2</i>   <i style="color:#f8f8f7">@</i><i style="color:#cfd0ce">&amp;O</i><i style="color:#dddddc">#</i><i style="color:#cfd0ce">OO</i><i style="color:#c2c3c0">KK</i><i style="color:#eaebe9">0000</i><i style="color:#a7a8a5">|</i><i style="color:#b4b5b3">k</i>
+                                                 <i style="color:#b4b5b3">k]]</i><i style="color:#eaebe9">00</i><i style="color:#999a98">"""</i><i style="color:#eaebe9">0</i><i style="color:#cfd0ce">OOOOOO</i><i style="color:#a7a8a5">7</i><i style="color:#b4b5b3">]</i>  <i style="color:#eaebe9">000</i><i style="color:#c2c3c0">KK</i><i style="color:#cfd0ce">O</i><i style="color:#a7a8a5">|</i><i style="color:#999a98">""""</i>  <i style="color:#dddddc">###</i><i style="color:#cfd0ce">OO</i><i style="color:#c2c3c0">2</i><i style="color:#b4b5b3">k</i><i style="color:#eaebe9">0000</i><i style="color:#999a98">"</i><i style="color:#cfd0ce">O</i><i style="color:#dddddc">&amp;</i><i style="color:#cfd0ce">OO</i><i style="color:#c2c3c0">KKk</i><i style="color:#b4b5b3">k</i>
+                                                    <i style="color:#dddddc">&amp;</i><i style="color:#999a98">="""</i><i style="color:#cfd0ce">OOOOOO</i><i style="color:#c2c3c0">2</i><i style="color:#dddddc">0</i><i style="color:#999a98">=</i><i style="color:#eaebe9">00000</i><i style="color:#c2c3c0">2</i><i style="color:#eaebe9">00</i><i style="color:#c2c3c0">2</i><i style="color:#999a98">==</i><i style="color:#a7a8a5">|</i> <i style="color:#dddddc">#</i><i style="color:#a7a8a5">7</i><i style="color:#dddddc">##</i><i style="color:#a7a8a5">|</i><i style="color:#999a98">==</i><i style="color:#eaebe9">0000000</i><i style="color:#cfd0ce">OOO</i><i style="color:#b4b5b3">]</i><i style="color:#a7a8a5">|</i>
+                                                         <i style="color:#b4b5b3">]]</i><i style="color:#cfd0ce">OOOO</i><i style="color:#c2c3c0">K</i><i style="color:#dddddc">#</i><i style="color:#a7a8a5">|</i><i style="color:#eaebe9">000</i><i style="color:#c2c3c0">2</i><i style="color:#eaebe9">0</i><i style="color:#c2c3c0">2</i><i style="color:#eaebe9">00</i><i style="color:#a7a8a5">77</i><i style="color:#999a98">"</i>  <i style="color:#cfd0ce">O</i><i style="color:#a7a8a5">|</i><i style="color:#dddddc">#</i><i style="color:#a7a8a5">|</i><i style="color:#dddddc">#</i><i style="color:#cfd0ce">OO</i><i style="color:#eaebe9">00000</i><i style="color:#dddddc">&amp;</i><i style="color:#b4b5b3">]</i>
+                                                             <i style="color:#999a98">"</i><i style="color:#dddddc">#</i><i style="color:#a7a8a5">|</i><i style="color:#cfd0ce">O</i><i style="color:#a7a8a5">|</i><i style="color:#eaebe9">000</i>   <i style="color:#eaebe9">00</i><i style="color:#a7a8a5">77</i>   <i style="color:#eaebe9">0</i><i style="color:#a7a8a5">|||</i><i style="color:#dddddc">0</i><i style="color:#cfd0ce">O</i><i style="color:#b4b5b3">]</i><i style="color:#a7a8a5">=</i><i style="color:#b4b5b3">]</i><i style="color:#999a98">=</i></pre>
+    </div>
+
+    <p class="mark">Sergei Askolov</p>
+
+    <div class="claim">
+      <p class="pill"><span class="live"></span>open to senior engineering roles</p>
+      <h1>One engineer.<br />Every layer.</h1>
+      <p class="lede">
+        <strong>Full-stack AI engineer.</strong> Eight years from a blank plan to a running service.
+      </p>
+    </div>
+
+    <div class="bottom">
+      <span class="domain">finelai.dev</span>
+      <span>Tbilisi<span class="sep">/</span>UTC+4<span class="sep">/</span>remote worldwide</span>
+    </div>
+  </body>
+</html>

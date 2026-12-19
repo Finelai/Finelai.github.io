@@ -1,0 +1,72 @@
+/*
+  Tokens. The page is dark only for now, on purpose: three of the five product
+  previews are rebuilt from dark desktop applications, and a light page would
+  either lie about them or need a second set of mocks. `color-scheme` is set so
+  form controls and scrollbars follow, and the values below are the only place
+  a colour is written down.
+
+  The palette is a terminal's: a near-black with a touch of green in it, ink
+  that is not quite white, two greys, and one amber for the cursor, the live
+  marks and the primary action. Nothing else is coloured.
+*/
+@layer base {
+  :root {
+    /* surfaces, darkest first */
+    --bg: #0b0d0b;
+    --s1: #0b0d0b;
+    --s2: #0d0f0d;
+    --s3: #0f120f;
+
+    --line: #1d211c;
+    --line2: #2b302a;
+    --line3: #3a3f38;
+
+    /*
+      --fg3 is the floor for text that carries information: 5.3:1 on --bg and
+      5.0:1 on --s3. Anything dimmer than this (--fg4) is decoration and
+      carries no information.
+    */
+    --fg: #e6e8e3;
+    --fg2: #b4b8b0;
+    --fg3: #8a8f87;
+    --fg4: #55594f;
+    --fg-mid: #c9ccc6;
+    /* Body copy below 16 px: the size carries the detail, so the colour steps
+       back and lets whatever it sits under stay the brighter of the two. */
+    --fg-body: #a9aea6;
+    --fg-soft: #b4b8b0;
+
+    --amber: #f2b63d;
+    --btn: var(--amber);
+    --btn-fg: #0b0d0b;
+    --btn-hover: #ffc75a;
+
+    /* The live mark and the availability line: the amber, not a green. */
+    --green: var(--amber);
+
+    /* The one line on the page that is a route rather than a division: the
+       request through the reference figure. Also the tint of a heading's
+       glyphs while they are still being decoded. */
+    --route: var(--amber);
+
+    --sh-mock: 0 30px 60px -30px rgba(0, 0, 0, 0.9);
+
+    --display:
+      "Instrument Sans Variable", "Instrument Sans", ui-sans-serif, system-ui,
+      sans-serif;
+    --sans:
+      "Instrument Sans Variable", "Instrument Sans", ui-sans-serif, system-ui,
+      sans-serif;
+    /* For everything a terminal would print: paths, labels, handles, figures,
+       the log, the buttons. English sentences stay in --sans. The ASCII layer
+       draws its glyphs in DM Mono (atlas.ts), which is a different face on
+       purpose: a narrower, lighter one for a texture. */
+    --mono:
+      "Martian Mono Variable", "Martian Mono", ui-monospace, "SF Mono", Menlo,
+      Consolas, monospace;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --gut: clamp(20px, 4.2vw, 60px);
+
+    color-scheme: dark;
+  }
+}

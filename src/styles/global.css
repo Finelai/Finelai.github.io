@@ -1,0 +1,522 @@
+/*
+  Reset, base typography, and the primitives more than one section draws with.
+  Anything that belongs to a single section lives in that component.
+
+  Everything here is in the `base` layer and component styles are outside it, so
+  a component always wins over a shared primitive whatever order Astro happens
+  to concatenate the chunks in. Scoped styles compile through :where()
+  (astro.config.ts), so specificity matches the prototype rather than being
+  inflated by an extra attribute selector.
+*/
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  [hidden] {
+    /* biome-ignore lint/complexity/noImportantStyles: The hidden attribute must override component display rules. */
+    display: none !important;
+  }
+
+  html {
+    background: var(--bg);
+    scrollbar-color: var(--line2) var(--bg);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    font: 400 16px / 1.6 var(--sans);
+    color: var(--fg);
+    background: var(--bg);
+    /* The caret, the underline offset and the figures are the page's too, and
+       they ship with defaults that belong to no design. */
+    caret-color: var(--fg);
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: from-font;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: rgba(242, 182, 61, 0.28);
+    color: var(--fg);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--line2);
+    border-radius: 10px;
+    border: 2px solid var(--bg);
+  }
+
+  :focus {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 3px;
+    border-radius: 10px;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 600;
+    /* Not the body's 1.6: that is leading for a paragraph, and a heading that
+       wraps to two lines wants them close enough to still read as one phrase. */
+    line-height: 1.15;
+    letter-spacing: -0.028em;
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  ul,
+  ol,
+  figure {
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    list-style: none;
+  }
+
+  img,
+  svg {
+    display: block;
+  }
+
+  section[id] {
+    scroll-margin-top: 84px;
+  }
+
+  main[id] {
+    scroll-margin-top: 74px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* ── layout ─────────────────────────────────────────────────────────── */
+
+  .wrap {
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: var(--gut);
+  }
+
+  .rule {
+    border-top: 1px solid var(--line);
+  }
+
+  .mono {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  [aria-hidden="true"],
+  svg[role="img"] {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /*
+    Separator: a slash, the way a path separates its parts. Dimmer than the
+    text either side of it, and hidden from assistive tech — the parts around
+    it are separated by real spaces in the markup.
+  */
+  .sep {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.85em;
+    color: var(--fg4);
+    margin-inline: 8px;
+    flex: none;
+  }
+
+  .sep::before {
+    content: "/";
+  }
+
+  .sep-tight {
+    margin-inline: 6px;
+  }
+
+  /* The first stop for a keyboard: off screen until it has focus, then a
+     primary button over the bar's left end. */
+  .skip {
+    position: fixed;
+    z-index: 60;
+    top: 14px;
+    left: var(--gut);
+    padding: 12px 16px;
+    font: 600 13px / 1 var(--mono);
+    background: var(--btn);
+    color: var(--btn-fg);
+    translate: 0 -200%;
+  }
+
+  .skip:focus-visible {
+    translate: 0 0;
+    outline-color: var(--btn);
+  }
+
+  /* ── type ───────────────────────────────────────────────────────────── */
+
+  .lede,
+  p {
+    font-variant-numeric: normal;
+  }
+
+  .lede {
+    font-size: clamp(16px, 1.2vw, 17px);
+    line-height: 1.62;
+    /* A measure, not a pixel width. `ch` is the width of a zero, which in this
+       face is wider than an average letter, so 58ch sets about 75 characters
+       to the line at every type size. */
+    max-width: 58ch;
+    color: var(--fg2);
+  }
+
+  .h-section {
+    font-size: clamp(28px, 3.4vw, 40px);
+    letter-spacing: -0.03em;
+  }
+
+  /* A section is a path. The label stands above the heading on its own line,
+     in the amber, with nothing drawn round it. */
+  .h-section[data-path]::before {
+    content: attr(data-path);
+    display: block;
+    margin-bottom: 12px;
+    font: 400 12.5px / 1 var(--mono);
+    letter-spacing: 0;
+    color: var(--amber);
+  }
+
+  /*
+    A break placed so a two-sentence lede puts one sentence per line instead of
+    turning over mid-thought. Wide only: once the measure is short enough that
+    the first sentence wraps on its own, the break would strand a few words,
+    so it goes away and the text wraps where it wants to.
+
+    Same rule as the hero: the space belongs after the tag in the markup. At the
+    start of a line it collapses; with the break gone it is the sentence gap.
+  */
+  @media (max-width: 560px) {
+    .br-wide {
+      display: none;
+    }
+  }
+
+  /* ── controls ───────────────────────────────────────────────────────── */
+
+  /*
+    Buttons are set in the mono, square, and carry no capsule. The primary one
+    is the amber; the ghost is a hairline. On hover a ghost gets a cursor after
+    its label — the one thing a terminal does to say "this takes input".
+  */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 40px;
+    padding: 11px 16px;
+    border-radius: 0;
+    border: 1px solid transparent;
+    /* A `<button>` brings the UA's grey fill with it; a ghost has no fill. */
+    background: transparent;
+    font: 500 13px / 1 var(--mono);
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 0.18s,
+      border-color 0.18s,
+      color 0.18s,
+      transform 0.18s;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn-primary {
+    background: var(--btn);
+    color: var(--btn-fg);
+    font-weight: 600;
+  }
+
+  .btn-primary:hover {
+    background: var(--btn-hover);
+    color: var(--btn-fg);
+  }
+
+  .btn-ghost {
+    border-color: var(--line3);
+    color: var(--fg);
+  }
+
+  .btn-ghost::after {
+    content: "_";
+    margin-left: -6px;
+    color: var(--amber);
+    opacity: 0;
+    transition: opacity 0.18s;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--fg3);
+  }
+
+  .btn-ghost:hover::after {
+    opacity: 1;
+    animation: blink 1.1s steps(1) infinite;
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  .btn-disabled {
+    border-color: var(--line3);
+    color: var(--fg4);
+  }
+
+  .btn-disabled:hover {
+    border-color: var(--line3);
+    color: var(--fg4);
+  }
+
+  .btn-lg {
+    min-height: 48px;
+    padding: 15px 22px;
+    font-size: 14px;
+  }
+
+  /* A contact address: a line of output, with the prompt's own mark before it. */
+  .btn-id {
+    font-family: var(--mono);
+    font-size: 13px;
+    min-height: 0;
+    padding: 6px 0;
+    gap: 9px;
+    color: var(--fg2);
+  }
+
+  .btn-id::before {
+    content: ">";
+    color: var(--fg4);
+  }
+
+  .btn-id:hover {
+    color: var(--fg);
+  }
+
+  .btn-id:hover::before {
+    color: var(--amber);
+  }
+
+  .btn .ic {
+    width: 16px;
+    height: 16px;
+    flex: none;
+  }
+
+  .btn-lg .ic {
+    width: 17px;
+    height: 17px;
+  }
+
+  /* ── surfaces ───────────────────────────────────────────────────────── */
+
+  /* The availability line: a line of the prompt, in the amber, with the
+     cursor still blinking at its head. No capsule round it. */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    gap: 9px;
+    padding: 0;
+    font: 400 12.5px / 1.4 var(--mono);
+    text-transform: lowercase;
+    color: var(--amber);
+  }
+
+  .pill .live {
+    width: 7px;
+    height: 13px;
+    background: var(--amber);
+    flex: none;
+    animation: blink 1.1s steps(1) infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pill .live,
+    .btn-ghost:hover::after {
+      animation: none;
+    }
+  }
+
+  /*
+    The availability line is 32 monospaced characters, which at 12.5 px of a
+    wide mono comes close to the content width on a 320 px screen, so below
+    that it gives back a little size rather than wrapping — 11 px is still
+    above the floor for functional text.
+  */
+  @media (max-width: 355px) {
+    .pill {
+      font-size: 11px;
+    }
+  }
+
+  /* A card is a block of text with air round it: no fill, no frame. */
+  .card {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+  }
+
+  /* A chip is a word in a list; the list's separators are its only chrome. */
+  .chip {
+    display: inline;
+    white-space: nowrap;
+    font: 400 12.5px / 1.9 var(--mono);
+    color: var(--fg-body);
+  }
+
+  .chip:not(:last-child)::after {
+    content: "/";
+    margin-inline: 9px;
+    color: var(--fg4);
+  }
+
+  .chip-lg {
+    font-size: 13px;
+    color: var(--fg-mid);
+  }
+
+  /* One product's numbers: the note on the left, the figure on the right,
+     each pair a line of output. */
+  .metrics {
+    display: grid;
+    gap: 4px;
+    max-width: 520px;
+    font-family: var(--mono);
+  }
+
+  .metrics > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 20px;
+    align-items: baseline;
+  }
+
+  .metrics dt {
+    order: 1;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--fg);
+    text-align: right;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+
+  .metrics dd {
+    order: 0;
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--fg3);
+  }
+
+  /* ── motion ─────────────────────────────────────────────────────────── */
+
+  /*
+    Three rules, and they are the whole motion system.
+
+    Everything animates only inside its own section and only while it is on
+    screen; nothing is tied to the page's scroll position, so the page scrolls
+    at its normal speed from top to bottom. `html.js` gates the hidden state:
+    without JavaScript the class is never added and every element renders in its
+    finished position, which is also what `prefers-reduced-motion` gets.
+  */
+  html.js [data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    /*
+      Scroll anchoring picks a node to hold still and re-picks it as elements
+      appear. With eighty of them fading in on the way down it kept changing
+      its mind, which is what made the page nudge up and back over a couple of
+      frames. These blocks opt out; the page has a stable layout without them.
+    */
+    overflow-anchor: none;
+    transition:
+      opacity 0.6s var(--ease) calc(var(--dl, 0) * 70ms),
+      transform 0.6s var(--ease) calc(var(--dl, 0) * 70ms);
+  }
+
+  html.js [data-reveal].in {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Scene progress, 0 to 1. Its default is the finished state: with no script
+     the previews show the result of the run rather than an empty stage. */
+  [data-scene] {
+    --p: 1;
+  }
+
+  html.js [data-scene] {
+    --p: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html.js [data-reveal] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    html.js [data-scene] {
+      --p: 1;
+    }
+  }
+}

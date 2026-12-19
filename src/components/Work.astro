@@ -1,0 +1,158 @@
+---
+import GalioMock from './mocks/Galio.astro'
+import SeetoMock from './mocks/Seeto.astro'
+import TadsMock from './mocks/Tads.astro'
+import Project from './Project.astro'
+import Stage from './Stage.astro'
+
+/*
+  The rows alternate sides: Galio and TADS place the ASCII object in a column
+  beside the copy; Seeto places it under the preview. Their positions are
+  configured in src/ascii/sections.ts.
+*/
+// import DubsyncMock from './mocks/Dubsync.astro'
+---
+
+<section id="work">
+  <div class="wrap intro">
+    <h2 class="h-section" data-path="~/work" data-reveal>
+      Selected work
+    </h2>
+    <p class="lede">
+      Projects where I made the most significant contributions.
+    </p>
+  </div>
+
+  <Project
+    accent="#239d6a"
+    object="tolkly"
+    title="Galio"
+    meta={['adtech SaaS', 'Electron Desktop']}
+    blurb="A desktop app for social outreach automation, built for small business owners and independent entrepreneurs."
+    bullets={[
+      'Finds discussions on social networks and messaging platforms, assesses their relevance, and uses AI to draft replies.',
+      'The desktop app lets users work with personal accounts securely.',
+      'A server-side RAG system helps craft replies with more persuasive, sales-oriented wording.',
+    ]}
+    stack={[
+      { label: 'Electron' },
+      { label: 'React 19' },
+      { label: 'TypeScript' },
+      { label: 'SQLite' },
+      { label: 'RAG' },
+      { label: 'PostgreSQL' },
+      { label: 'Python' },
+      { label: 'FastAPI' },
+    ]}
+    links={[
+      {
+        label: 'Download latest release (soon)',
+        icon: 'u-download',
+      },
+    ]}
+  >
+    <Stage bare h={430}>
+      <GalioMock />
+    </Stage>
+  </Project>
+
+  <Project
+    accent="#818cf8"
+    object="bell"
+    title="Seeto"
+    meta={['foodtech startup', 'aws, kubernetes']}
+    blurb="Platform connects guests and venues through mobile and web apps. It also provides a business dashboard and an admin panel for moderation."
+    bullets={[
+      'Guests can discover venues, browse menus, make reservations and place orders; venues manage their information and use iiko and r_keeper integrations.',
+      'Built on a microservices architecture: Go services communicate via gRPC and Kafka, the web applications use React and Next.js, and the mobile app uses Flutter. PostgreSQL is the primary database.',
+      'Ory Kratos handles user identity, and JWTs authenticate API requests. In the business dashboard, owners assign roles and configure employee access to sections and data for specific businesses or venues. Permissions are checked in both the interface and the API.',
+      'Venues can connect payment providers and accept online payments for orders and reservation deposits. A financial service processes payment notifications, keeps a transaction history, and supports refunds, payouts, and employee tips.',
+    ]}
+    metrics={[
+      { value: '17 services + 2 BFFs', note: 'Total Go microservices:' },
+    ]}
+    stack={[
+      { label: 'React 19' },
+      { label: 'Next.js 16' },
+      { label: 'TypeScript' },
+      { label: 'Tailwind' },
+      { label: 'FSD' },
+      { label: 'Storybook' },
+      { label: 'Playwright' },
+      { label: 'Go' },
+      { label: 'PostgreSQL' },
+      { label: 'Kafka' },
+      { label: 'gRPC' },
+      { label: 'REST API' },
+      { label: 'Kubernetes' },
+      { label: 'Ory Kratos' },
+    ]}
+    links={[
+      { label: 'Website', href: 'https://see-to.ru', icon: 'u-external' },
+    ]}
+    reverse
+  >
+    <Stage bare h={420}>
+      <SeetoMock />
+    </Stage>
+  </Project>
+
+  <Project
+    accent="#09b658"
+    object="tads"
+    title="TADS"
+    meta={['adtech startup', 'Cloudflare, Digital Ocean, Supabase']}
+    blurb="Platform connecting advertisers with Telegram Mini App publishers. Advertisers manage campaigns and track performance, while publishers monetize their apps with embedded ads."
+    bullets={[
+      'Advertisers target audiences by country, language and segment, set CPC or CPM bids, and track views, clicks and spending.',
+      'Publishers manage ad placements and compare revenue by widget. The team monitors platform performance and moderates ads through a Telegram bot.',
+      'A TypeScript SDK serves banner, fullscreen and video ads; Supabase Auth and PostgreSQL row-level security control access to platform data.',
+    ]}
+    metrics={[
+      { value: '3', note: 'Ad formats' },
+      { value: '500K', note: 'Average daily impressions' },
+    ]}
+    stack={[
+      { label: 'TypeScript' },
+      { label: 'React 18' },
+      { label: 'Next.js 14' },
+      { label: 'Material UI' },
+      { label: 'Tailwind' },
+      { label: 'Supabase' },
+      { label: 'PostgreSQL' },
+      { label: 'Node.js' },
+      { label: 'Express' },
+      { label: 'Telegram Web Apps' },
+    ]}
+    links={[{ label: 'Website', href: 'https://tads.me', icon: 'u-external' }]}
+  >
+    <Stage bare h={420}>
+      <TadsMock />
+    </Stage>
+  </Project>
+</section>
+
+<style>
+  /* The figure above used to be a card, which divided itself from this; now it
+     is a section on the page like the rest, so the rule between them is drawn
+     here the way every other section draws its own. */
+  #work {
+    border-top: 1px solid var(--line);
+  }
+
+  .intro {
+    padding: clamp(46px, 5.4vw, 70px) var(--gut) clamp(24px, 3vw, 34px);
+  }
+
+  h2 {
+    margin-bottom: 12px;
+  }
+
+  /* The arrow inside a metric ("60% → 0") is an icon, not a character: a glyph
+     from the body font would be a different weight from the figures around it. */
+  :global(.metrics .arrow) {
+    width: 15px;
+    height: 15px;
+    color: var(--fg3);
+  }
+</style>

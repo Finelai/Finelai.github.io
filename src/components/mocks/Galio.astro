@@ -1,0 +1,808 @@
+---
+const navigation = [
+  ['⌂', 'Dashboard'],
+  ['⚑', 'Campaigns'],
+  ['⌕', 'Discoveries'],
+  ['♧', 'Reply Queue'],
+  ['◇', 'Accounts'],
+  ['▥', 'Analytics'],
+  ['⚙', 'Settings'],
+]
+const stats = [
+  [
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg>',
+    'Discussions found',
+    '928',
+  ],
+  [
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v5h4M8 12h8M8 16h8"/></svg>',
+    'Drafts',
+    '36',
+  ],
+  [
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m3 11 18-8-7 18-3-7z"/><path d="m11 14 10-11"/></svg>',
+    'Published',
+    '14',
+  ],
+  [
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>',
+    'Active campaigns',
+    '5',
+  ],
+]
+const discoveries = [
+  [
+    '➤',
+    'Telegram',
+    'Small business marketing',
+    'Which tools help attract customers?',
+    '42',
+    '15 min ago',
+  ],
+  [
+    '𝕏',
+    'X (Twitter)',
+    'Sales automation',
+    'Are there convenient automation tools?',
+    '27',
+    '38 min ago',
+  ],
+  [
+    '➤',
+    'Telegram',
+    'SaaS for B2B',
+    'What alternatives are there to foreign tools?',
+    '19',
+    '1 hour ago',
+  ],
+]
+---
+
+<div
+  class="galio"
+  aria-hidden="true"
+  data-scene
+  data-dur="2200"
+  data-ease="linear"
+>
+  <div class="titlebar">
+    <span>Galio</span>
+    <span>− &nbsp; ×</span>
+  </div>
+  <div class="app">
+    <aside class="sidebar">
+      <nav>
+        {navigation.map(([icon, label], i) => (
+          <div class:list={['nav-item', { active: i === 0 }]}>
+            <span>{icon}</span>
+            {label}
+          </div>
+        ))}
+      </nav>
+      <div class="sidebar-art">
+        <span class="theme">
+          <span>☼</span>&nbsp;<span>☾</span>
+        </span>
+      </div>
+    </aside>
+    <main class="content">
+      <header class="header">
+        <div class="brand">
+          <span>❧</span>
+          <strong>Galio</strong>
+          <span>❧</span>
+          <p>Your future customers are already talking. Find them.</p>
+        </div>
+        <div class="profile">
+          <div class="user">
+            <span class="avatar">A</span>
+            <b>Alex</b>
+          </div>
+          <small>
+            <span class="status-dot">●</span>&nbsp;Running
+          </small>
+        </div>
+      </header>
+      <div class="stats">
+        {stats.map(([icon, label, value], i) => (
+          <div class="stat" style={`--i: ${i}`}>
+            <span class="stat-icon" set:html={icon} />
+            <div>
+              <span>{label}</span>
+              <strong>{value}</strong>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div class="columns">
+        <div class="left">
+          <section class="panel finds">
+            <div class="panel-heading">
+              <h2>
+                Recent discoveries <em>❧</em>
+              </h2>
+              <span>View all →</span>
+            </div>
+            {discoveries.map(
+              ([icon, source, topic, description, count, time], i) => (
+                <div class="discovery" style={`--i: ${i}`}>
+                  <span class:list={['network', { x: source !== 'Telegram' }]}>
+                    {icon}
+                  </span>
+                  <div class="discovery-copy">
+                    <b>
+                      {source}
+                      <br />
+                      {topic}
+                    </b>
+                    <small>Topic: {description}</small>
+                  </div>
+                  <div class="discovery-meta">
+                    <span>🔥 High relevance</span>
+                    <small>
+                      ☏ {count} &nbsp; ◷ {time}
+                    </small>
+                  </div>
+                  <span class="review">Review reply</span>
+                  <b>···</b>
+                </div>
+              ),
+            )}
+          </section>
+          <section class="panel chart">
+            <div class="panel-heading">
+              <h2>
+                Replies by day <em>❧</em>
+              </h2>
+              <span class="select">Last 7 days ⌄</span>
+            </div>
+            <div class="chart-content">
+              <div class="graph">
+                <svg viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true">
+                  <path
+                    d="M0 65 L50 58 L100 46 L150 49 L200 29 L250 22 L300 10 L300 80 L0 80Z"
+                    fill="#e8dcf7"
+                  />
+                  <path
+                    d="M0 65 L50 58 L100 46 L150 49 L200 29 L250 22 L300 10"
+                    fill="none"
+                    stroke="#7542cf"
+                    stroke-width="2"
+                  />
+                  <g fill="#fff" stroke="#7542cf" stroke-width="2">
+                    <circle cx="0" cy="65" r="3" />
+                    <circle cx="50" cy="58" r="3" />
+                    <circle cx="100" cy="46" r="3" />
+                    <circle cx="150" cy="49" r="3" />
+                    <circle cx="200" cy="29" r="3" />
+                    <circle cx="250" cy="22" r="3" />
+                    <circle cx="300" cy="10" r="3" />
+                  </g>
+                </svg>
+                <div class="dates">
+                  <span>16 Jan</span>
+                  <span>17 Jan</span>
+                  <span>18 Jan</span>
+                  <span>19 Jan</span>
+                  <span>20 Jan</span>
+                  <span>21 Jan</span>
+                  <span>22 Jan</span>
+                </div>
+              </div>
+              <div class="total">
+                ▥ &nbsp;Total replies
+                <strong>112</strong>
+                <small>↑ +34%</small>
+              </div>
+            </div>
+          </section>
+        </div>
+        <div class="right">
+          <section class="panel automation">
+            <div class="panel-heading">
+              <h2>
+                Automations <em>❧</em>
+              </h2>
+              <span class="mode">
+                Manual <b>✦ Auto</b>
+              </span>
+            </div>
+            <div class="setting">
+              <span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M18,8H6V6H18V8M18,11H6V9H18V11M18,14H6V12H18V14M22,4A2,2 0 0,0 20,2H4A2,2 0 0,0 2,4V16A2,2 0 0,0 4,18H18L22,22V4Z" />
+                </svg>
+              </span>
+              Auto-reply to discoveries <i>●</i>
+            </div>
+            <div class="setting">
+              <span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3M18 14L15.5 12.5L13 14V6H18V14Z" />
+                </svg>
+              </span>
+              Publish drafts <i>●</i>
+            </div>
+            <div class="limits">
+              Daily limit <b>50 ⌃</b> <span></span> Stop after
+              <b>0 replies ⌄</b>
+            </div>
+            <div class="stop">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18,18H6V6H18V18Z" />
+              </svg>
+              &nbsp; Stop automations
+            </div>
+          </section>
+
+          <section class="panel campaign">
+            <div class="quill">✒</div>
+            <h2>Have a campaign idea?</h2>
+            <p>
+              Find discussions on your topic automatically and discover new
+              conversations.
+            </p>
+            <span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z" />
+              </svg>
+              &nbsp; Create campaign
+            </span>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<style>
+  /* The shared scene clock reveals the dashboard in the order it fills in. */
+  .stat {
+    --appear: clamp(0, (var(--p, 1) - 0.08 - var(--i) * 0.07) / 0.16, 1);
+    opacity: var(--appear);
+    transform: translateY(calc((1 - var(--appear)) * 7px));
+  }
+  .discovery {
+    --appear: clamp(0, (var(--p, 1) - 0.32 - var(--i) * 0.09) / 0.16, 1);
+    opacity: var(--appear);
+    transform: translateY(calc((1 - var(--appear)) * 5px));
+  }
+  .automation,
+  .campaign {
+    --appear: clamp(0, (var(--p, 1) - 0.48) / 0.2, 1);
+    opacity: var(--appear);
+    transform: translateY(calc((1 - var(--appear)) * 7px));
+  }
+  .campaign {
+    --appear: clamp(0, (var(--p, 1) - 0.7) / 0.2, 1);
+  }
+  .graph svg {
+    clip-path: inset(
+      0 calc((1 - clamp(0, (var(--p, 1) - 0.55) / 0.35, 1)) * 100%) 0 0
+    );
+  }
+
+  .galio {
+    width: 660px;
+    height: 425px;
+    overflow: hidden;
+    border: 1px solid #a99cae;
+    border-radius: 9px;
+    background: #fbf6f2;
+    color: #28143b;
+    box-shadow: var(--sh-mock);
+    font-family: Arial, sans-serif;
+  }
+  .titlebar {
+    height: 20px;
+    padding: 0 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ede4f1;
+    border-bottom: 1px solid #d9ccd9;
+    font-size: 8px;
+  }
+  .app {
+    display: flex;
+    height: 405px;
+  }
+  .sidebar {
+    position: relative;
+    flex: 0 0 98px;
+    border-right: 1px solid #e5d9dc;
+  }
+  nav {
+    padding: 4px 6px;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 24px;
+    padding: 0 8px;
+    font-size: 8px;
+  }
+  .nav-item span {
+    width: 13px;
+    font-size: 15px;
+  }
+  .nav-item.active {
+    border-radius: 7px;
+    background: #dfcaf8;
+  }
+  .sidebar-art {
+    position: absolute;
+    bottom: 14px;
+    padding-left: 14px;
+    text-align: center;
+    color: #bba5d0;
+    font:
+      16px Georgia,
+      serif;
+    line-height: 1;
+  }
+  .theme {
+    border: 1px solid #cabdce;
+    border-radius: 20px;
+    padding: 2px 5px;
+    color: #7646a5;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .content {
+    flex: 1;
+    min-width: 0;
+    padding: 7px 8px;
+  }
+  .header {
+    height: 54px;
+    position: relative;
+  }
+  .brand {
+    text-align: center;
+    padding-right: 77px;
+  }
+  .brand strong {
+    font:
+      bold 30px Georgia,
+      serif;
+  }
+  .brand > span {
+    color: #c68b27;
+    font-size: 18px;
+    margin: 0 6px;
+  }
+  .brand p {
+    margin: 0;
+    font-size: 8px;
+  }
+  .profile {
+    position: absolute;
+    right: 0;
+    top: 0;
+    font-size: 7px;
+  }
+  .profile .user {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 5px;
+  }
+  .avatar {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #dbbd9f;
+  }
+  .profile small {
+    padding: 3px 7px;
+    border-radius: 12px;
+    background: #dff3e8;
+    color: #267f57;
+  }
+  .status-dot {
+    display: inline-block;
+    animation: status-pulse 1.5s ease-in-out infinite;
+  }
+  @keyframes status-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.3;
+    }
+  }
+  .clouds {
+    position: absolute;
+    inset: 0;
+    color: #fffaf4;
+    font-size: 35px;
+    letter-spacing: 30px;
+    opacity: 0.85;
+  }
+  .skyline {
+    position: absolute;
+    right: 0;
+    bottom: -3px;
+    color: #a592bf;
+    font-size: 30px;
+    letter-spacing: 2px;
+  }
+  .mascot {
+    position: absolute;
+    left: 38px;
+    bottom: -14px;
+    width: 85px;
+    height: 85px;
+  }
+  .bird {
+    position: absolute;
+    top: 25px;
+    left: 23px;
+    width: 42px;
+    height: 42px;
+    border: 3px solid #392049;
+    border-radius: 50%;
+    background: #ede1f6;
+    text-align: center;
+    font-size: 29px;
+    color: #452458;
+  }
+  .hat {
+    position: absolute;
+    z-index: 1;
+    left: 12px;
+    top: -2px;
+    color: #51316f;
+    font-size: 55px;
+    transform: rotate(-20deg);
+  }
+  .beak {
+    position: absolute;
+    top: 44px;
+    left: 57px;
+    color: #e69552;
+    font-size: 25px;
+  }
+  .coat {
+    position: absolute;
+    left: 16px;
+    top: 55px;
+    color: #614080;
+    font-size: 54px;
+  }
+  .speech {
+    position: absolute;
+    left: 145px;
+    top: 4px;
+    padding: 9px 13px;
+    border: 1px solid #37213e;
+    border-radius: 50%;
+    background: #fffaf5;
+    text-align: center;
+    font:
+      bold italic 11px Georgia,
+      serif;
+    transform: rotate(-3deg);
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 7px;
+  }
+  .stat {
+    height: 50px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 4px 9px;
+    border: 1px solid #d6ac73;
+    border-radius: 8px;
+    background: #fff8f3;
+  }
+  .stat:nth-child(2),
+  .stat:nth-child(4) {
+    background: #faf3fb;
+  }
+  .stat:nth-child(3) {
+    background: #f0f8f4;
+  }
+  .stat-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #f2e4fb;
+    color: #542a83;
+    font-size: 20px;
+  }
+  .stat-icon :global(svg) {
+    width: 20px;
+    height: 20px;
+  }
+  .stat div {
+    min-width: 0;
+  }
+  .stat strong {
+    display: block;
+    font:
+      bold 23px Georgia,
+      serif;
+  }
+  .stat i {
+    position: absolute;
+    right: 4px;
+    bottom: 0;
+    color: #c58a2a;
+    font-size: 12px;
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .left,
+  .right {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+  .panel {
+    border: 1px solid #d9b994;
+    border-radius: 9px;
+    padding: 5px;
+  }
+  .panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e4c9a7;
+    padding: 0 2px 4px;
+  }
+  .panel-heading h2,
+  .campaign h2 {
+    margin: 0;
+    font:
+      bold 13px Georgia,
+      serif;
+  }
+  .panel-heading em {
+    color: #c88b24;
+    font-size: 12px;
+  }
+  .panel-heading > span {
+    font-size: 7px;
+    color: #613498;
+  }
+  .discovery {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 40px;
+    padding: 3px 5px;
+    border: 1px solid #e8dddd;
+    border-top: 0;
+    border-radius: 6px;
+  }
+  .network {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #29a7e3;
+    color: white;
+    font-size: 8px;
+  }
+  .network.x {
+    border-radius: 3px;
+    background: #111;
+  }
+  .discovery-copy {
+    flex: 1;
+    min-width: 0;
+    font-size: 6.5px;
+  }
+  .discovery-copy small {
+    display: block;
+    margin-top: 2px;
+    color: #6f5d77;
+    font-size: 5.5px;
+  }
+  .discovery-meta {
+    width: 75px;
+    font-size: 5px;
+  }
+  .discovery-meta span {
+    display: block;
+    border-radius: 9px;
+    background: #dbf2dc;
+    padding: 3px;
+    white-space: nowrap;
+  }
+  .discovery-meta small {
+    display: block;
+    margin-top: 4px;
+    font-size: 5.5px;
+  }
+  .review,
+  .campaign > span {
+    background: #7548a8;
+    color: white;
+    border-radius: 6px;
+    padding: 5px;
+    white-space: nowrap;
+    font-size: 5.5px;
+    font-weight: bold;
+  }
+  .chart {
+    height: 101px;
+  }
+  .panel-heading > .select {
+    border: 1px solid #ddd0d4;
+    padding: 3px 5px;
+    border-radius: 5px;
+    color: #28143b;
+  }
+  .chart-content {
+    display: flex;
+    gap: 12px;
+    padding: 8px 4px 0;
+  }
+  .graph {
+    flex: 1;
+  }
+  .graph svg {
+    display: block;
+    width: 100%;
+    height: 50px;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0 15px,
+      #e9e0e7 16px
+    );
+  }
+  .dates {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 3px;
+    font-size: 5.5px;
+  }
+  .total {
+    width: 69px;
+    padding: 7px;
+    border-radius: 6px;
+    background: #f8f2f1;
+    font-size: 6px;
+  }
+  .total strong {
+    display: block;
+    font:
+      bold 20px Georgia,
+      serif;
+  }
+  .total small {
+    color: #268052;
+    background: #dff3df;
+    font:
+      bold 6px Arial,
+      sans-serif;
+    padding: 3px;
+    border-radius: 4px;
+  }
+  .automation {
+    height: 148px;
+  }
+  .panel-heading > .mode {
+    border: 1px solid #d4c3d5;
+    border-radius: 6px;
+    padding: 4px;
+    color: #28143b;
+  }
+  .mode b {
+    background: #7548a8;
+    color: white;
+    border-radius: 5px;
+    padding: 4px;
+  }
+  .setting {
+    height: 25px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid #e6d9d9;
+    font-size: 7px;
+  }
+  .setting > span {
+    flex: none;
+  }
+  .setting svg {
+    width: 15px;
+    height: 15px;
+    fill: currentColor;
+  }
+  .setting i {
+    margin-left: auto;
+    width: 20px;
+    height: 11px;
+    border-radius: 10px;
+    background: #7649a9;
+    color: white;
+    text-align: right;
+    font-size: 12px;
+    line-height: 10px;
+  }
+  .limits {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 1px;
+    font-size: 6px;
+  }
+  .limits b {
+    border: 1px solid #dfd3d4;
+    border-radius: 5px;
+    padding: 4px;
+  }
+  .limits span {
+    height: 14px;
+    border-left: 1px solid #ded1d4;
+  }
+  .stop {
+    padding: 6px;
+    border: 1px solid #e78a85;
+    border-radius: 6px;
+    color: #bd3e3d;
+    background: #fff0ee;
+    text-align: center;
+    font-size: 7px;
+  }
+  .stop svg,
+  .campaign > span svg {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    fill: currentColor;
+    vertical-align: middle;
+  }
+  .campaign {
+    height: 114px;
+    text-align: center;
+  }
+  .quill {
+    color: #7945a5;
+    font-size: 30px;
+    line-height: 34px;
+  }
+  .campaign h2 {
+    font-size: 11px;
+  }
+  .campaign p {
+    max-width: 150px;
+    margin: 4px auto 7px;
+    color: #68577d;
+    font-size: 7px;
+  }
+  .campaign > span {
+    display: block;
+    width: 110px;
+    margin: auto;
+    font-size: 7px;
+  }
+  .stat div span {
+    display: block;
+    font-size: 7px;
+    line-height: 1.1;
+  }
+</style>

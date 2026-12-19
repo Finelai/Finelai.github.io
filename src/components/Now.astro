@@ -1,0 +1,182 @@
+---
+/** Every link in the log leaves the page, so every one opens in a new tab. */
+const out = (html: string): string =>
+  html.replace(/<a href="http/g, '<a target="_blank" rel="noopener" href="http')
+
+/*
+  Newest first, and `now` is a state rather than a date, so it sorts above every
+  year. One line per thing worth knowing — not the CV, which is a click away
+  and is the place for every bullet: a line earns a row here by being something
+  that happened, on a date, that somebody would want the link to.
+*/
+const entries = [
+  {
+    when: 'now',
+    live: true,
+    body: 'Building my own project <a href="#work">Galio</a> since November — AI-powered product that helps people find potential clients on social media. It searches for relevant posts, analyzes them with AI, and suggests replies for the user to review or edit before publishing.',
+  },
+  {
+    when: '2025–2026',
+    body: 'Full-stack AI Developer at <a href="https://see-to.ru/">Seeto</a> — <strong>foodtech startup</strong>: Built the web platform from scratch using React, Next.js and TypeScript, including venue and customer interfaces, a moderation dashboard and a reusable UI kit. Integrated AI agents into development workflows using TDD, SDD, and automated checks. Designed and launched multiple Go-based services from requirements to production.',
+  },
+  {
+    when: '2024–2025',
+    body: 'Frontend Developer with Backend Contributions at <a href="https://tads.me/">TADS</a> — <strong>adtech startup</strong>: Built dashboards and admin interfaces with data-heavy tables, filters, charts and complex forms; delivered a Telegram Mini App. Developed performance-sensitive TypeScript advertising scripts; contributed Node.js/Express backend functionality and SQL queries; wrote e2e tests.',
+  },
+  {
+    when: '2018–2024',
+    body: 'Frontend Developer / Team Lead at <a href="https://propellerads.com/">PropellerAds</a> — <strong>adtech holding</strong>: Developed admin interfaces and a configurable multi-step questionnaire builder with conditional forms. Led a team of five; performed code reviews, wrote unit tests and documentation, monitored Grafana/Sentry; used React, Next.js, TypeScript, Redux and Docker.',
+  },
+]
+---
+
+<section id="now" data-object="now">
+  <div class="wrap">
+    <h2 class="h-section" data-path="~/now" data-reveal>
+      Looking for the next team
+    </h2>
+
+    <p class="lede" data-reveal style="--dl: 1">
+      Open to senior engineering roles — remote worldwide as a contractor or
+      through an employer of record, or relocate. I work best owning a feature
+      end to end, from the screen someone touches to the services behind it. How
+      fast and how clearly that screen answers is just as important to me. I'm
+      also open to project work and one-off consultations.
+    </p>
+
+    <p class="label mono" data-reveal style="--dl: 3">
+      lately
+    </p>
+
+    <ul class="log">
+      {entries.map((e, i) => (
+        <li data-reveal style={`--dl: ${i}`}>
+          <span class:list={['when', 'mono', { live: e.live }]}>
+            {e.when}
+            {e.live && <span class="dot" aria-hidden="true" />}
+          </span>
+          <span class="what" set:html={out(e.body)} />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  section {
+    border-top: 1px solid var(--line);
+    padding-block: clamp(46px, 5vw, 68px);
+  }
+
+  .lede {
+    margin-top: 18px;
+  }
+
+  .stamp {
+    margin-top: 14px;
+    font-size: 11.5px;
+    line-height: 1.6;
+    color: var(--fg3);
+  }
+
+  /* The log is a file, and this is the command that prints it. */
+  .label {
+    margin-top: clamp(30px, 3.4vw, 42px);
+    font-size: 12px;
+    color: var(--fg3);
+  }
+
+  .label::before {
+    content: '$ cat ';
+    color: var(--fg4);
+  }
+
+  .label::after {
+    content: '.log';
+    color: var(--fg4);
+  }
+
+  /* No rules between the lines: the date column is what keeps them apart. */
+  .log {
+    margin-top: 14px;
+    max-width: 920px;
+  }
+
+  .log li {
+    display: flex;
+    align-items: baseline;
+    gap: 26px;
+    padding: 9px 0;
+  }
+
+  .when {
+    flex: none;
+    /* Wide enough for a range of two years and for `now` with its dot, so every
+       line below starts on the same column. */
+    width: 96px;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--fg3);
+  }
+
+  .when.live {
+    color: var(--amber);
+  }
+
+  /* The cursor, still blinking on the lines that are now. */
+  .dot {
+    width: 6px;
+    height: 11px;
+    flex: none;
+    background: var(--amber);
+    transform: translateY(1px);
+    animation: blink 1.1s steps(1) infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dot {
+      animation: none;
+    }
+  }
+
+  .what {
+    flex-grow: 1;
+    min-width: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--fg-soft);
+  }
+
+  .what :global(a) {
+    color: var(--fg);
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.32);
+    transition: text-decoration-color 0.18s;
+  }
+
+  .what :global(a:hover) {
+    text-decoration-color: var(--fg);
+  }
+
+  /* The ASCII object rides a column down the right on a tablet. */
+  @media (min-width: 1000px) and (max-width: 1400px) {
+    :global(html.ascii-object) .lede,
+    :global(html.ascii-object) .log {
+      max-width: calc(100% - 272px);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .log li {
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .when {
+      width: auto;
+    }
+  }
+</style>
