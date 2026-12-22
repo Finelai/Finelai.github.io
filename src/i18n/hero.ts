@@ -18,7 +18,7 @@ export const hero = {
     heading: ['One engineer.', 'Every layer.'],
     role: 'Full-stack AI engineer.',
     description:
-      'Eight years taking products from a blank plan to a running service, with interfaces people feel the quality of, and the numbers to prove it. Now an AI enthusiast, integrating LLM into every part of my workflow and helping others do the same.',
+      'Eight years taking products from a blank plan to a running service, with interfaces people feel the quality of, and results you can measure. Now an AI enthusiast, integrating LLM into every part of my workflow and helping others do the same.',
     work: 'See the work',
   },
   ru: {

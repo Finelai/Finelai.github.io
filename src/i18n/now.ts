@@ -28,13 +28,13 @@ export const now: Record<Locale, NowText> = {
           ' since November — AI-powered product that helps people find potential clients on social media. It searches for relevant posts, analyzes them with AI, and suggests replies for the user to review or edit before publishing.',
       },
       seeto: {
-        before: 'Full-stack AI Developer at ',
+        before: 'Full-stack AI engineer at ',
         after: ' — ',
         emphasis: 'foodtech startup',
         rest: ': Built the web platform from scratch using React, Next.js and TypeScript, including venue and customer interfaces, a moderation dashboard and a reusable UI kit. Integrated AI agents into development workflows using TDD, SDD, and automated checks. Designed and launched multiple Go-based services from requirements to production.',
       },
       tads: {
-        before: 'Frontend Developer with Backend Contributions at ',
+        before: 'Full-stack engineer at ',
         after: ' — ',
         emphasis: 'adtech startup',
         rest: ': Built dashboards and admin interfaces with data-heavy tables, filters, charts and complex forms; delivered a Telegram Mini App. Developed performance-sensitive TypeScript advertising scripts; contributed Node.js/Express backend functionality and SQL queries; wrote e2e tests.',
@@ -62,13 +62,13 @@ export const now: Record<Locale, NowText> = {
       seeto: {
         before: 'Full-stack AI разработчик в ',
         after: ' — ',
-        emphasis: 'foodtech-стартап',
+        emphasis: 'foodtech-стартапе',
         rest: ': с нуля построил архитектуру для веб-платформы на React, Next.js и TypeScript: интерфейсы для заведений и клиентов, панель модерации и переиспользуемый UI-кит. Внедрил ИИ-агентов в процессы разработки с использованием TDD, SDD и автоматических проверок. Спроектировал и запустил несколько сервисов на Go — от требований до production.',
       },
       tads: {
-        before: 'Frontend-разработчик с участием в backend-разработке в ',
+        before: 'Full-stack разработчик в ',
         after: ' — ',
-        emphasis: 'adtech-стартап',
+        emphasis: 'adtech-стартапе',
         rest: ': разрабатывал личные кабинеты и административные интерфейсы с таблицами, фильтрами, графиками и сложными формами; создал Telegram Mini App. Разрабатывал чувствительные к производительности рекламные скрипты на TypeScript, участвовал в разработке backend на Node.js/Express и SQL-запросов, писал e2e-тесты.',
       },
       propellerads: {
