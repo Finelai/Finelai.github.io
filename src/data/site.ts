@@ -19,17 +19,17 @@ export const resumes = [
   {
     id: 'devops',
     label: 'Forward Deploy Engineer',
-    href: 'https://tunedhq.io/r/askolov-cv-fullstack-ai-engineer',
+    href: '/r/askolov-cv-fullstack-ai-engineer.pdf',
   },
   {
     id: 'fullstack',
     label: 'Full Stack Engineer',
-    href: 'https://tunedhq.io/r/askolov-cv-fullstack-ai-engineer',
+    href: '/r/askolov-cv-fullstack-ai-engineer.pdf',
   },
   {
     id: 'frontend',
     label: 'Frontend Engineer',
-    href: 'https://tunedhq.io/r/askolov-cv-fullstack-ai-engineer',
+    href: '/r/askolov-cv-fullstack-ai-engineer.pdf',
   },
 ] as const
 
