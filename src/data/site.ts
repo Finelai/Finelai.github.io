@@ -49,6 +49,13 @@ export const contacts = [
     optical: 0.88,
   },
   {
+    id: 'threads',
+    label: 'threads.com/@sergeyaskolov',
+    href: 'https://www.threads.com/@sergeyaskolov',
+    icon: 'b-threads',
+    optical: 1,
+  },
+  {
     id: 'telegram',
     label: 't.me/srge0',
     href: 'https://t.me/srge0',

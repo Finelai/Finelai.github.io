@@ -11,6 +11,7 @@ import Sep from './Sep.astro'
 interface Props { locale: Locale }
 const { locale } = Astro.props
 const text = hero[locale]
+const social = contacts.filter((c) => c.id !== 'threads')
 
 /*
   A person, then what they have built — in that order and on that axis.
@@ -82,7 +83,7 @@ const text = hero[locale]
     </div>
 
     <ul class="ids" data-reveal style="--dl: 5">
-      {contacts.map((c) => (
+      {social.map((c) => (
         <li>
           <a
             class="btn btn-id"
