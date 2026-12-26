@@ -8,7 +8,7 @@ export const site = {
     'Full-stack AI engineer across every layer: the interface, the services behind it and the infrastructure they run on. Eight years of it inside product teams, and solo products running in production.',
   email: 'finelai@ymail.com',
   call: '',
-  location: 'Tbilisi',
+  location: 'Georgia',
   timezone: 'UTC+4',
   availability: 'available immediately',
   hours: 'mostly EU hours',

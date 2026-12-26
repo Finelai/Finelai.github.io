@@ -14,7 +14,7 @@ export const hero = {
   en: {
     open: 'Open to senior engineering roles',
     availability: 'available immediately',
-    location: 'Tbilisi',
+    location: 'Georgia',
     heading: ['One engineer.', 'Every layer.'],
     role: 'Full-stack AI engineer.',
     description:
@@ -24,7 +24,7 @@ export const hero = {
   ru: {
     open: 'Рассматриваю senior-позиции',
     availability: 'готов приступить сразу',
-    location: 'Тбилиси',
+    location: 'Грузия',
     heading: ['Один инженер.', 'Каждый уровень.'],
     role: 'Full-stack AI инженер.',
     description:
