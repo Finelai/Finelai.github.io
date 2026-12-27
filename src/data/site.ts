@@ -15,21 +15,26 @@ export const site = {
   repo: 'https://github.com/finelai/finelai.dev',
 } as const
 
+export const resumeHref = {
+  en: '/r/askolov-cv-fullstack-ai-engineer.pdf',
+  ru: '/r/askolov-cv-fullstack-ai-engineer-ru.pdf',
+} as const
+
 export const resumes = [
   {
     id: 'devops',
     label: 'Forward Deploy Engineer',
-    href: '/r/askolov-cv-fullstack-ai-engineer.pdf',
+    href: resumeHref.en,
   },
   {
     id: 'fullstack',
     label: 'Full Stack Engineer',
-    href: '/r/askolov-cv-fullstack-ai-engineer.pdf',
+    href: resumeHref.en,
   },
   {
     id: 'frontend',
     label: 'Frontend Engineer',
-    href: '/r/askolov-cv-fullstack-ai-engineer.pdf',
+    href: resumeHref.en,
   },
 ] as const
 

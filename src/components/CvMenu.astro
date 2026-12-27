@@ -1,14 +1,11 @@
 ---
-import { resumes } from '../data/site.ts'
+import { resumeHref, resumes } from '../data/site.ts'
 import { common } from '../i18n/common.ts'
 import type { Locale } from '../i18n/types.ts'
 import Icon from './Icon.astro'
 
 /*
-  The CV button. The label opens the full-stack resume, the one the page's own
-  claim is about, in a new tab; the chevron beside it opens a menu of all
-  three, one public resume per direction. A reader who wants a CV gets one in
-  a click, and the choice is still there for the one who wants the other two.
+  The main button and the menu share one PDF per language.
 
   The menu is a native popover rather than a script. The browser already does
   everything a menu needs to — open and close on the button, close on Escape
@@ -34,14 +31,13 @@ const { id, locale = 'en', class: cls, primary = false, large = false, iconSize,
 const text = common[locale].cv
 const menu = `cv-menu-${id}`
 const anchor = `--cv-${id}`
-const main = resumes[0]
 const look = ['btn', primary ? 'btn-primary' : 'btn-ghost', large && 'btn-lg']
 ---
 
 <div class:list={['cv-pair', cls]} style={`anchor-name: ${anchor}`}>
   <a
     class:list={[...look, 'cv-main']}
-    href={main.href}
+    href={resumeHref[locale]}
     target="_blank"
     rel="noopener"
   >{text.view}</a>
@@ -66,7 +62,7 @@ const look = ['btn', primary ? 'btn-primary' : 'btn-ghost', large && 'btn-lg']
 >
   {
     resumes.map((r) => (
-      <a role="menuitem" href={r.href} target="_blank" rel="noopener">
+      <a role="menuitem" href={resumeHref[locale]} target="_blank" rel="noopener">
         <span class="label">{r.label}</span>
         <Icon name="u-external" size={14} />
       </a>
@@ -75,7 +71,6 @@ const look = ['btn', primary ? 'btn-primary' : 'btn-ghost', large && 'btn-lg']
 </div>
 
 <script>
-  // A link that opens in a new tab leaves this page as it was, menu included.
   for (const link of document.querySelectorAll<HTMLAnchorElement>('.cv-menu a')) {
     link.addEventListener('click', () => link.closest<HTMLElement>('[popover]')?.hidePopover())
   }
